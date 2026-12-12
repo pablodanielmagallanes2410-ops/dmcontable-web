@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM Contable</title>
+<meta name="claude:search" content="Sitio web de un estudio contable y tributario en Perú, en azul marino y dorado con fotos de Lima recortadas en diagonal. Presenta servicios, tipo de cambio del dólar, cronogramas de vencimiento SUNAT por último dígito del RUC, formulario de cotización, una calculadora para saber qué régimen tributario aplica según las ventas, un juego de mito o verdad, preguntas frecuentes y botones de contacto por WhatsApp. Es una landing page de contador o asesor tributario.">
+<meta name="description" content="Estudio contable y tributario en Perú. Declaraciones mensuales, renta anual, planillas, constitución de empresas y defensa ante SUNAT. Te explicamos todo en simple. Escríbenos por WhatsApp.">
+<meta property="og:title" content="DM Contable | Estudio Contable y Tributario">
+<meta property="og:description" content="Tu contabilidad en orden, SUNAT sin sustos. Atención virtual a todo el Perú.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmcontable.netlify.app/">
+<meta property="og:image" content="https://dmcontable.netlify.app/portada.webp">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0B1E3A;--navy2:#16315b;--ink:#0B1E3A;--text:#1d2b45;--muted:#56637b;--bg:#fff;--cream:#F8F4EA;--sand:#F1E8D3;--line:#E8DFC8;--gold:#C9A227;--goldd:#94700F;--gold2:#F0D27A;
+--gg:linear-gradient(100deg,#F6E3A1 0%,#E2BE57 35%,#C49A2C 62%,#EBCB6A 100%);--sh:0 18px 40px -24px rgba(11,30,58,.35);--sh2:0 30px 60px -30px rgba(11,30,58,.45);
+--c1:#2F6FD6;--c1b:#EAF2FF;--c2:#169C72;--c2b:#E6F7F0;--c3:#D9822B;--c3b:#FFF2E4;--c4:#7A4CC9;--c4b:#F2ECFF;--c5:#D64545;--c5b:#FFECEC;--c6:#0E8AA0;--c6b:#E4F6F9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em;color:var(--navy)}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.3}
+p{margin:0}
+.pf{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:0;color:var(--goldd)}
+.wrap{max-width:1220px;margin:0 auto}
+.band{padding:clamp(56px,7.5vw,104px) max(5vw,16px)}
+.alt{background:var(--cream)}
+.chev{display:inline-flex;gap:3px;vertical-align:middle}
+.chev i{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid var(--gold)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:60ch}
+.kick{display:inline-flex;align-items:center;gap:12px;color:var(--goldd);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:44px}
+.head .lead{max-width:46ch}
+.center{text-align:center}.center .lead{margin:16px auto 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px Montserrat,Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn svg{width:22px;height:22px;flex:none}
+.gold{background:var(--gg);color:var(--navy);box-shadow:0 12px 28px -12px rgba(201,162,39,.9)}
+.gold:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(201,162,39,1)}
+.navyb{background:var(--navy);color:#fff}
+.navyb:hover{background:var(--navy2);transform:translateY(-2px)}
+.ghost{border:2px solid var(--navy);color:var(--navy);background:#fff}
+.ghost:hover{background:var(--navy);color:#fff}
+.green{background:#25D366;color:#073b1f}
+.green:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+
+/* barra superior */
+.topbar{background:var(--navy);color:#dfe6f2;font-size:13.5px}
+.topbar .in{max-width:1320px;margin:0 auto;padding:7px max(5vw,16px);display:flex;gap:8px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.topbar .l{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
+.topbar a{text-decoration:none}.topbar a:hover{color:var(--gold2)}
+.topbar svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px;fill:none;stroke:var(--gold2);stroke-width:1.8}
+.tcmini{display:inline-flex;gap:8px;align-items:center;white-space:nowrap;background:rgba(255,255,255,.08);padding:3px 12px;border-radius:99px}
+.tcmini b{color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.topbar .mail,.topbar .zone{display:none}.topbar .in{justify-content:center}}
+
+/* navegación */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 6px 20px -18px rgba(11,30,58,.5)}
+.nav{display:flex;align-items:center;gap:26px;height:74px;padding:0 max(5vw,16px);max-width:1320px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo{background:var(--navy);border-radius:10px;padding:7px 9px;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(11,30,58,.7)}
+.logo img{height:30px;width:auto}
+.brand b{display:block;font:800 15px Montserrat,sans-serif;letter-spacing:.14em;color:var(--navy)}
+.brand small{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--goldd);font-weight:700;margin-top:2px;text-transform:uppercase}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--text);padding:8px 0;border-bottom:2px solid transparent}
+.links a:hover{color:var(--navy);border-color:var(--gold)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.menu{display:none;margin-left:auto;background:#fff;border:1.5px solid var(--line);color:var(--navy);width:46px;height:46px;border-radius:12px;cursor:pointer;font-size:20px}
+@media(max-width:1100px){.links{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 18px;box-shadow:var(--sh2)}.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid var(--line)}.menu{display:block}.nav .btn.cta-h{display:none}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(115deg,#fff 0%,#fff 42%,var(--cream) 100%);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(201,162,39,.18) 1.2px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 45%);-webkit-mask-image:linear-gradient(90deg,#000,transparent 45%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(700px,calc(100vh - 110px));align-items:center}
+.htext{padding:clamp(44px,6vw,84px) 24px clamp(44px,6vw,84px) max(5vw,16px);position:relative;z-index:2}
+.hero h1{font-size:clamp(38px,3.9vw,56px);font-weight:800;margin:4px 0 20px}
+.hero h1 .pf{font-size:1.08em;display:inline-block;padding-right:.08em}
+.hero .lead{margin-bottom:30px;max-width:50ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:14.5px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:20px;height:20px;stroke:var(--goldd);flex:none}
+.hphoto{position:absolute;inset:0 0 0 47%;z-index:1}
+.hphoto .ph{position:absolute;inset:0;background:url(https://images.pexels.com/photos/29027606/pexels-photo-29027606.jpeg?auto=compress&cs=tinysrgb&w=1600) center/cover;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.hphoto .s1{position:absolute;inset:0;background:var(--gg);clip-path:polygon(20.4% 0,22% 0,0 100%,-1.6% 100%)}
+.hphoto .s2{position:absolute;inset:0;background:var(--gg);clip-path:polygon(64% 0,66.4% 0,48.4% 100%,46% 100%);opacity:.95}
+.badge{position:absolute;right:max(5vw,16px);bottom:76px;z-index:3;background:#fff;border-radius:16px;box-shadow:var(--sh2);padding:16px 20px;max-width:290px;border-left:4px solid var(--gold)}
+.badge b{display:block;font:800 15px Montserrat,sans-serif;color:var(--navy)}
+.badge p{font-size:14px;color:var(--muted);margin-top:4px}
+.badge a{font-weight:700;color:var(--c2);font-size:14px;text-decoration:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hphoto{position:relative;inset:auto;height:260px;order:-1}.hphoto .ph{clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}.hphoto .s1{display:none}.hphoto .s2{clip-path:polygon(0 100%,100% 84%,100% 87%,0 103%)}.badge{position:static;margin:0 max(5vw,16px) 36px;max-width:none}.htext{padding-top:26px}}
+
+/* accesos rápidos */
+.quick{padding:0 max(5vw,16px);margin-top:-6px;position:relative;z-index:4}
+.qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1220px;margin:0 auto;transform:translateY(-34px)}
+.qk a{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s}
+.qk a:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--gold)}
+.qk i{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center}
+.qk svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qk b{display:block;font:800 15.5px/1.25 Montserrat,sans-serif;color:var(--navy)}
+.qk small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+@media(max-width:960px){.qk{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.qk{transform:none;margin:0 auto 28px}}
+@media(max-width:520px){.qk{grid-template-columns:1fr 1fr;gap:10px}.qk a{flex-direction:column;align-items:flex-start;padding:14px;gap:10px}.qk small{display:none}}
+
+/* marquesina y portada */
+.strip{background:var(--gg);color:var(--navy);overflow:hidden;white-space:nowrap;font:800 14px Montserrat,sans-serif;letter-spacing:.06em}
+.strip div{display:inline-flex;gap:38px;padding:14px 0;animation:mq 40s linear infinite}
+.strip span::after{content:"◆";margin-left:38px;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cover{padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.cover figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--sh2);border:1px solid var(--line)}
+.cover img{width:100%;height:auto}
+
+/* para quién */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:var(--sh)}
+.who i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;font-style:normal;font-size:22px;margin-bottom:12px}
+.who b{display:block;font:800 17.5px Montserrat,sans-serif;color:var(--navy);margin-bottom:6px}
+.who p{color:var(--muted);font-size:15.5px}
+@media(max-width:960px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+
+/* servicios */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px 20px;display:flex;flex-direction:column;gap:10px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--gold)}
+.card .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin-bottom:6px}
+.card .ic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted);font-size:15.5px;flex:1}
+.card a{font-weight:700;font-size:14.5px;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.card a span{color:var(--goldd);transition:transform .2s}
+.card a:hover span{transform:translateX(4px)}
+
+/* ¿te suena familiar? */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh)}
+.pain .q{font:700 17px/1.4 Montserrat,sans-serif;color:var(--navy);display:flex;gap:12px}
+.pain .q span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c5b);color:var(--c5);display:grid;place-items:center;font:800 15px Inter,sans-serif}
+.pain .a{background:var(--c2b);border-radius:12px;padding:12px 14px;color:#1f4f3f;font-size:15px;display:flex;gap:10px}
+.pain .a svg{flex:none;width:22px;height:22px;stroke:var(--c2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+@media(max-width:960px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.pgrid{grid-template-columns:1fr}}
+
+/* centro de herramientas */
+.ttabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.ttabs button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;cursor:pointer;font:700 14px/1.2 Montserrat,sans-serif;color:var(--navy);transition:border-color .2s,transform .2s,box-shadow .2s}
+.ttabs button i{width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
+.ttabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ttabs button:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.ttabs button[aria-selected=true]{border-color:var(--navy);box-shadow:var(--sh2);background:linear-gradient(180deg,#fff,#FBF7EC)}
+.ttabs button[aria-selected=true]::after{content:"";width:28px;height:3px;border-radius:2px;background:var(--gold)}
+@media(max-width:900px){.ttabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.ttabs button{font-size:12.5px;padding:12px 4px}}
+.tpanel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);padding:clamp(20px,3vw,38px)}
+.tpanel[hidden]{display:none}
+.ph2{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.ph2 h3{font-size:22px}
+.ph2 p{color:var(--muted);font-size:15px;max-width:60ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.fld{display:block;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:6px;min-height:50px;background:#fff;border:1.5px solid #d8cfb8;color:var(--text);font:500 16.5px Inter,sans-serif;padding:10px 14px;border-radius:12px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--c1);outline:none;box-shadow:0 0 0 4px var(--c1b)}
+.fld small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:5px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #d8cfb8;background:#fff;font:700 14px Montserrat,sans-serif;color:var(--navy);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.res{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px}
+.res .big{font:900 clamp(30px,3.4vw,42px)/1.1 Montserrat,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.res .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--goldd)}
+.rows{margin-top:14px;display:grid;gap:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #dccfae;font-size:15.5px}
+.rows div:last-child{border-bottom:0}
+.rows b{font-variant-numeric:tabular-nums;color:var(--navy);text-align:right}
+.rows .tot{font-weight:800;color:var(--navy);border-top:2px solid var(--navy);border-bottom:0}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.note a,.src a{color:var(--c1);font-weight:600}
+.src{font-size:13px;color:var(--muted);margin-top:14px}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.pill.g{background:var(--c2b);color:#0f6b4e}.pill.o{background:var(--c3b);color:#8a4b0f}.pill.r{background:var(--c5b);color:#a12c2c}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cta-row .btn{min-height:46px;font-size:14.5px;padding:0 20px}
+
+/* tipo de cambio */
+.tcbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}
+.tcbox div{background:var(--c1b);border-radius:16px;padding:16px 18px}
+.tcbox div+div{background:var(--c3b)}
+.tcbox small{display:block;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tcbox b{display:block;font:900 clamp(32px,3.4vw,44px)/1.1 Montserrat,sans-serif;margin-top:4px;color:var(--navy);font-variant-numeric:tabular-nums}
+.tcdate{font-size:14.5px;color:var(--navy);font-weight:700}
+
+/* cronograma */
+.digits{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 16px}
+.digits button{width:46px;height:46px;border-radius:50%;border:1.5px solid #d8cfb8;background:#fff;color:var(--navy);font:800 16px Montserrat,sans-serif;cursor:pointer;transition:transform .15s}
+.digits button:hover{transform:scale(1.07);border-color:var(--gold)}
+.digits button.bc{width:auto;border-radius:99px;padding:0 16px;font-size:13px}
+.digits button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 0 0 4px rgba(201,162,39,.35)}
+.subt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.subt button{min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid #d8cfb8;background:#fff;font:700 13.5px Montserrat,sans-serif;color:var(--navy);cursor:pointer}
+.subt button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.next{display:flex;gap:18px;align-items:center;background:var(--c2b);border:1.5px solid #bfe7d6;border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.next .d{flex:none;text-align:center;background:#fff;border-radius:12px;padding:8px 14px;box-shadow:var(--sh)}
+.next .d b{display:block;font:900 34px/1 Montserrat,sans-serif;color:var(--c2)}
+.next .d small{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.next p{font-size:15.5px;color:#1f4f3f}
+.next p strong{color:#0d3d2e}
+.next.info{background:var(--c3b);border-color:#f3d3ad}.next.info p{color:#6a3b0c}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tw table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tw th,.tw td{padding:10px 8px;text-align:center;border-bottom:1px solid #f0e9d8;white-space:nowrap}
+.tw th{font:700 12.5px Montserrat,sans-serif;color:var(--navy);background:var(--cream);text-transform:uppercase;letter-spacing:.04em}
+.tw td:first-child,.tw th:first-child{text-align:left;font-weight:600;padding-left:14px}
+.tw .sel{background:#FBF3DC;color:var(--navy);font-weight:800}
+.tw th.sel{background:var(--gold);color:var(--navy)}
+.tw tr.now td{background:#E6F7F0}
+.tw tr.now td.sel{background:var(--c2);color:#fff}
+.tw tr.past td{color:#9aa4b5}
+.tw tr.past td.sel{color:#b49a55}
+.law{display:grid;gap:10px}
+.law div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.law b{flex:none;font:900 22px/1 Montserrat,sans-serif;color:var(--navy);min-width:86px}
+.law b small{display:block;font:600 12px Inter,sans-serif;color:var(--muted);margin-top:4px}
+.law p{font-size:15px}
+.law p small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:640px){.tw.m td:not(:first-child):not(.sel),.tw.m th:not(:first-child):not(.sel){display:none}.tw.m td,.tw.m th{text-align:left}.next{flex-direction:column;align-items:flex-start}}
+
+/* régimen */
+.regs{display:grid;gap:10px}
+.reg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;transition:opacity .25s,border-color .25s}
+.reg .dot{width:14px;height:14px;border-radius:50%;background:#cfd5df}
+.reg b{font:800 16px Montserrat,sans-serif;display:block;color:var(--navy)}
+.reg small{color:var(--muted);font-size:14px;display:block;margin-top:2px}
+.reg em{font-style:normal;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.reg.ok{border-color:#9fd9c1;background:#F6FCF9}
+.reg.ok .dot{background:var(--c2);box-shadow:0 0 0 5px var(--c2b)}
+.reg.ok em{background:var(--c2b);color:#0f6b4e}
+.reg.no{opacity:.55}
+.reg.no em{background:#f1f3f6;color:#6b778c}
+input[type=range]{width:100%;accent-color:var(--navy);height:32px}
+@media(max-width:460px){.reg{grid-template-columns:auto minmax(0,1fr)}.reg em{grid-column:2;justify-self:start}}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:800 18px Montserrat,sans-serif;background:var(--gg);color:var(--navy);margin-bottom:14px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* blog */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.post{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.post:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.post .im{aspect-ratio:16/10;overflow:hidden;background:var(--cream)}
+.post .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.post .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.post h3{font-size:19px}
+.post p{color:var(--muted);font-size:15px;flex:1}
+.post button{align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:700 15px Montserrat,sans-serif;color:var(--navy);cursor:pointer}
+.post button span{color:var(--goldd)}
+
+/* mito o verdad */
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.qcard{background:#fff;border-radius:22px;padding:clamp(24px,3.6vw,40px);box-shadow:var(--sh2);border:1px solid var(--line)}
+.qcard .n{font:700 14px Inter,sans-serif;color:var(--goldd);margin-bottom:12px}
+.qcard blockquote{margin:0 0 24px;font:700 clamp(21px,2.4vw,28px)/1.25 Montserrat,sans-serif;color:var(--navy)}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qbtns button{min-height:58px;font:800 17px Montserrat,sans-serif;border-radius:14px;cursor:pointer;border:2px solid;transition:transform .15s,background .2s,color .2s}
+#bm{border-color:var(--c5);color:var(--c5);background:var(--c5b)}
+#bv{border-color:var(--c2);color:var(--c2);background:var(--c2b)}
+.qbtns button:hover:not(:disabled){transform:translateY(-2px)}
+.qbtns button:disabled{cursor:default}
+.qbtns button.right{box-shadow:0 0 0 4px rgba(201,162,39,.45)}
+.qbtns button.wrong{opacity:.35}
+.ans{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--cream);font-size:16px;display:none}
+.ans.show{display:block}
+.ans b{color:var(--navy)}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.qnav .dots{display:flex;gap:8px}
+.qnav .dots i{width:30px;height:5px;border-radius:3px;background:#e5dcc6}
+.qnav .dots i.on{background:var(--gold)}
+.qnav button{min-height:44px;background:none;border:0;font:700 15px Montserrat,sans-serif;color:var(--navy);cursor:pointer;padding:0 4px}
+.qnav button:disabled{opacity:.3;cursor:default}
+@media(max-width:860px){.qgrid{grid-template-columns:1fr}}
+
+/* novedades */
+.news{display:grid;gap:14px}
+.nw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--sh)}
+.nw .dt{width:74px;text-align:center;border-radius:14px;padding:10px 4px;font:800 12px/1.2 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.nw .dt b{display:block;font-size:24px;letter-spacing:0}
+.nw h3{font-size:17.5px;margin-bottom:4px}
+.nw p{color:var(--muted);font-size:15px}
+.nw a{font-size:14px;font-weight:700;color:var(--c1);text-decoration:none;display:inline-block;margin-top:6px}
+.nw a:hover{text-decoration:underline}
+@media(max-width:520px){.nw{grid-template-columns:1fr}.nw .dt{width:auto;display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:6px 12px}.nw .dt b{font-size:15px}}
+
+/* testimonios */
+.tgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.tst{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.tst .st{color:var(--gold);letter-spacing:2px}
+.tst p{margin:10px 0 14px;font-size:15.5px}
+.tst b{color:var(--navy)}
+.tst small{display:block;color:var(--muted)}
+
+/* cotiza */
+.qgrid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--navy)}
+.form{background:#fff;border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:var(--sh2);border-top:5px solid var(--gold)}
+.form h3{font-size:23px;margin-bottom:4px}
+.form>p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.form .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.form .btn{width:100%;margin-top:4px}
+.err{color:#b42318;font-size:14px;margin-top:10px;min-height:1em;font-weight:600}
+@media(max-width:900px){.qgrid2{grid-template-columns:1fr}}
+@media(max-width:520px){.form .f2{grid-template-columns:1fr}}
+
+/* faq */
+.fgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,80px)}
+.faqs{display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px}
+details[open]{box-shadow:var(--sh);border-color:#d9c58c}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font:700 16.5px/1.35 Montserrat,sans-serif;color:var(--navy);min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:500 22px Inter,sans-serif;color:var(--navy);background:var(--cream);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background:var(--gold)}
+details p{color:var(--muted);padding:0 0 18px;font-size:15.5px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+
+/* cta final */
+.final{background:linear-gradient(120deg,#FFF8E6 0%,#F6E7BF 55%,#EFD9A0 100%);text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,30,58,.08) 1.2px,transparent 1.3px);background-size:22px 22px}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(32px,4.6vw,56px);max-width:18ch;margin:0 auto 16px}
+.final .lead{margin:0 auto 28px;color:#4a556b}
+.final .ctas{justify-content:center}
+.final .num{margin-top:22px;font:800 clamp(22px,3vw,30px) Montserrat,sans-serif;letter-spacing:.04em;color:var(--navy)}
+.final .hrs{color:#4a556b;margin-top:4px;font-size:15px}
+
+footer{background:var(--navy);color:#dfe6f2;padding:52px max(5vw,16px) 100px}
+footer .brand b{color:#fff}
+footer .brand small{color:var(--gold2)}
+footer .logo{background:rgba(255,255,255,.06)}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer h4{font:700 14px Montserrat,sans-serif;color:var(--gold2);margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:#c9d4e6}
+footer ul a{text-decoration:none}
+footer ul a:hover{color:var(--gold2)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#9fb0c8}
+@media(max-width:820px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+/* botones flotantes */
+.fabs{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab-c{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:99px;background:var(--navy);color:#fff;font:700 14.5px Montserrat,sans-serif;border:0;cursor:pointer;box-shadow:0 12px 28px -10px rgba(11,30,58,.7);transition:transform .2s}
+.fab-c svg{width:20px;height:20px;fill:none;stroke:var(--gold2);stroke-width:1.9;stroke-linecap:round}
+.fab-c:hover{transform:translateY(-2px)}
+.fab{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 30px -6px rgba(0,0,0,.35);transition:transform .2s}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:32px;height:32px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+@media(max-width:520px){.fab-c span{display:none}.fab-c{width:52px;height:52px;padding:0;justify-content:center}.fab-c svg{width:24px;height:24px}}
+
+/* ventanas */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(560px,calc(100vw - 24px));width:100%;box-shadow:0 40px 80px -20px rgba(11,30,58,.6);color:var(--text)}
+dialog::backdrop{background:rgba(11,30,58,.55);backdrop-filter:blur(3px)}
+.dlg{padding:clamp(20px,3.4vw,32px)}
+.dlg h3{font-size:22px;margin-bottom:4px;padding-right:40px}
+.dlg>p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:22px;cursor:pointer;color:var(--navy)}
+.art{max-width:min(760px,calc(100vw - 24px))}
+.art .dlg img{border-radius:14px;margin:0 auto 18px;max-height:360px;width:auto}
+.art .dlg h4{font:800 17px Montserrat,sans-serif;color:var(--navy);margin:18px 0 6px}
+.art .dlg p,.art .dlg li{font-size:16px;color:var(--text)}
+.art .dlg ul{padding-left:20px;margin:6px 0}
+.art .dlg .src{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.slots button{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid #d8cfb8;background:#fff;font:700 14px Inter,sans-serif;color:var(--navy);cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCEFC0"/><stop offset=".4" stop-color="#E2BE57"/><stop offset=".6" stop-color="#B8891F"/><stop offset="1" stop-color="#F0D27A"/></linearGradient>
+<symbol id="dm" viewBox="0 0 270 120"><path fill-rule="evenodd" d="M0,0 H40 A60,60 0 0 1 40,120 H0 Z M24,22 H40 A38,38 0 0 1 40,98 H24 Z"/><path d="M110,120 V0 H134 L160,52 L186,0 H210 V120 H186 V48 L166,88 H154 L134,48 V120 Z"/><rect x="222" y="84" width="12" height="36"/><rect x="240" y="62" width="12" height="58"/><rect x="258" y="38" width="12" height="82"/></symbol>
+<symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.6S21.9 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></symbol>
+</defs></svg>
+
+<a class="sr" href="#herramientas">Ir a las herramientas</a>
+<div class="topbar">
+ <div class="in">
+  <div class="l">
+   <span class="zone"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Atención virtual a todo el Perú</span>
+   <a class="mail" href="mailto:dmcontableytributario@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>dmcontableytributario@gmail.com</a>
+   <a class="wa" data-msg="Hola DM Contable" href="#contacto"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span class="wanum"></span></a>
+  </div>
+  <a class="tcmini" href="#herramientas" data-go="tc" id="tcmini">Dólar hoy · Compra <b data-tc="c">—</b> Venta <b data-tc="v">—</b></a>
+ </div>
+</div>
+
+<header>
+ <nav class="nav" aria-label="Principal">
+  <a class="brand" href="#inicio" aria-label="DM Contable, inicio"><span class="logo"><img src="dm.webp" alt="" width="46" height="30"></span><span><b>DM CONTABLE</b><small>Asesoría contable y tributaria</small></span></a>
+  <div class="links" id="links">
+   <a href="#servicios">Servicios</a><a href="#herramientas">Herramientas</a><a href="#aprende">Aprende</a><a href="#novedades">Novedades</a><a href="#cotiza">Cotiza</a><a href="#preguntas">Preguntas</a>
+  </div>
+  <button class="btn gold cta-h" type="button" data-cita><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar cita</button>
+  <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">☰</button>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="hphoto" aria-hidden="true"><div class="ph"></div><div class="s1"></div><div class="s2"></div></div>
+ <div class="wrap">
+  <div class="htext">
+   <div class="kick"><span class="chev"><i></i><i></i><i></i></span>Asesoría contable y tributaria · Perú</div>
+   <h1><span style="white-space:nowrap">Tu contabilidad</span> en orden, <span class="pf">SUNAT sin sustos.</span></h1>
+   <p class="lead">Llevamos tus declaraciones, tu renta anual y tus planillas a tiempo, y te explicamos cada paso en simple. Tú te dedicas a vender; nosotros cuidamos que SUNAT no te frene.</p>
+   <div class="ctas">
+    <a class="btn green wa" data-msg="Hola DM Contable, quiero una asesoría para mi negocio." href="#contacto"><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
+    <button class="btn ghost" type="button" data-cita>Agendar una cita</button>
+   </div>
+   <div class="trust">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Atención virtual a todo el Perú</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lun a vie 9:00–18:00 · sáb 9:00–13:00</span>
+   </div>
+  </div>
+ </div>
+ <div class="badge"><b>¿Te llegó una carta de SUNAT?</b><p>No la ignores: los plazos corren desde que llega a tu buzón SOL.</p><a class="wa" data-msg="Hola DM Contable, me llegó una carta de SUNAT y quiero que la revisen." href="#contacto">Envíanos una foto →</a></div>
+</section>
+
+<div class="quick">
+ <nav class="qk" aria-label="Accesos rápidos">
+  <a href="#herramientas" data-go="cr"><i style="background:var(--c2b);color:var(--c2)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span><b>¿Cuándo vence mi declaración?</b><small>Según el último dígito de tu RUC</small></span></a>
+  <a href="#herramientas" data-go="tc"><i style="background:var(--c1b);color:var(--c1)"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></i><span><b>Tipo de cambio hoy</b><small>Compra y venta del dólar</small></span></a>
+  <a href="#herramientas" data-go="rg"><i style="background:var(--c4b);color:var(--c4)"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></i><span><b>¿Qué régimen me toca?</b><small>Descúbrelo en 30 segundos</small></span></a>
+  <a href="#cotiza"><i style="background:var(--c3b);color:var(--c3)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></i><span><b>Cotiza tu servicio</b><small>Te enviamos tu propuesta</small></span></a>
+ </nav>
+</div>
+
+<div class="strip" aria-hidden="true"><div id="strip"></div></div>
+
+<section class="cover" aria-label="Servicios contables para tu empresa">
+ <div class="wrap"><figure><img src="portada.webp" alt="DM Contable, asesoría contable y tributaria. Servicios contables para tu empresa: contabilidad y libros electrónicos, declaraciones mensuales y anuales, IGV, impuesto a la renta y SUNAT, facturación electrónica y SIRE, asesoría tributaria y formalización de negocios." width="1400" height="519" loading="lazy"></figure></div>
+</section>
+
+<section class="band" aria-labelledby="t-who">
+ <div class="wrap">
+  <div class="center" style="margin-bottom:36px"><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Para quién trabajamos</div><h2 id="t-who">Contabilidad hecha a la medida de cómo vendes</h2><p class="lead">No importa si recién sacas tu RUC o ya tienes trabajadores: te decimos qué te toca declarar, cuánto y cuándo, con ejemplos en soles.</p></div>
+  <div class="who">
+   <div><i style="background:var(--c3b)">🛒</i><b>Emprendedores</b><p>Vendes por redes o tienes tu bodega y quieres formalizarte sin pagar de más.</p></div>
+   <div><i style="background:var(--c1b)">🧾</i><b>Independientes</b><p>Emites recibos por honorarios y quieres saber si puedes dejar de tener retenciones.</p></div>
+   <div><i style="background:var(--c2b)">🏪</i><b>MYPES</b><p>Facturas a empresas y necesitas IGV, renta y libros electrónicos al día.</p></div>
+   <div><i style="background:var(--c4b)">📈</i><b>Empresas en crecimiento</b><p>Tienes planilla, buscas crédito o te está revisando SUNAT.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="servicios" aria-labelledby="t-svc">
+ <div class="wrap">
+  <div class="head"><div><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Servicios</div><h2 id="t-svc">Todo lo que SUNAT te pide, <span class="pf">resuelto.</span></h2></div><p class="lead">Elige un servicio y te escribimos por WhatsApp con el mensaje ya listo.</p></div>
+  <div class="grid" id="svcgrid"></div>
+ </div>
+</section>
+
+<section class="band" id="familiar" aria-labelledby="t-pain">
+ <div class="wrap">
+  <div class="head"><div><div class="kick"><span class="chev"><i></i><i></i><i></i></span>¿Te suena familiar?</div><h2 id="t-pain">Si te pasa esto, <span class="pf">tiene solución.</span></h2></div><p class="lead">Son las situaciones más comunes en los pequeños negocios del Perú. Así las resolvemos contigo.</p></div>
+  <div class="pgrid" id="pains"></div>
+ </div>
+</section>
+
+<section class="band alt" id="herramientas" aria-labelledby="t-tools">
+ <div class="wrap">
+  <div class="center" style="margin-bottom:30px"><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Herramientas gratis</div><h2 id="t-tools">Resuelve tus dudas <span class="pf">en un clic.</span></h2><p class="lead">Elige una herramienta. Todo está calculado con las normas vigentes y la fuente está debajo de cada resultado.</p></div>
+  <div class="ttabs" role="tablist" aria-label="Herramientas">
+   <button role="tab" type="button" id="tab-cr" aria-controls="p-cr" data-p="cr" aria-selected="true"><i style="background:var(--c2b);color:var(--c2)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Vencimientos</button>
+   <button role="tab" type="button" id="tab-tc" aria-controls="p-tc" data-p="tc" aria-selected="false"><i style="background:var(--c1b);color:var(--c1)"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></i>Tipo de cambio</button>
+   <button role="tab" type="button" id="tab-rg" aria-controls="p-rg" data-p="rg" aria-selected="false"><i style="background:var(--c4b);color:var(--c4)"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z"/></svg></i>¿Qué régimen?</button>
+   <button role="tab" type="button" id="tab-ig" aria-controls="p-ig" data-p="ig" aria-selected="false"><i style="background:var(--c3b);color:var(--c3)"><svg viewBox="0 0 24 24"><path d="M19 5L5 19M7 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM17 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></i>Calcula el IGV</button>
+   <button role="tab" type="button" id="tab-mu" aria-controls="p-mu" data-p="mu" aria-selected="false"><i style="background:var(--c5b);color:var(--c5)"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3zM12 10v4M12 17v.5"/></svg></i>Multa por no declarar</button>
+   <button role="tab" type="button" id="tab-rh" aria-controls="p-rh" data-p="rh" aria-selected="false"><i style="background:var(--c6b);color:var(--c6)"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></i>Recibos por honorarios</button>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-cr" aria-labelledby="tab-cr">
+   <div class="ph2"><h3>Cronograma de vencimientos SUNAT</h3><p>Elige el último dígito de tu RUC y te mostramos tu próxima fecha.</p></div>
+   <div class="subt" role="tablist" aria-label="Tipo de cronograma"><button role="tab" type="button" data-t="m" aria-selected="true">Declaración mensual</button><button role="tab" type="button" data-t="r" aria-selected="false">Registros electrónicos</button><button role="tab" type="button" data-t="a" aria-selected="false">Renta anual</button><button role="tab" type="button" data-t="l" aria-selected="false">Laboral</button></div>
+   <div class="digits" id="digits" role="group" aria-label="Último dígito de tu RUC"></div>
+   <div id="crono" aria-live="polite"></div>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-tc" aria-labelledby="tab-tc" hidden>
+   <div class="two">
+    <div>
+     <div class="ph2"><h3>Tipo de cambio del dólar</h3></div>
+     <div class="tcbox" aria-live="polite"><div><small>Compra</small><b data-tc="c">—</b></div><div><small>Venta</small><b data-tc="v">—</b></div></div>
+     <div class="tcdate" id="tcdate">Cargando el tipo de cambio…</div>
+     <p class="note">Cotización de cierre de la SBS publicada por el BCRP. SUNAT toma como tipo de cambio de cada día el cierre SBS del día anterior. Confírmalo en la <a href="https://e-consulta.sunat.gob.pe/cl-at-ittipcam/tcS01Alias" target="_blank" rel="noopener">consulta oficial de SUNAT</a>.</p>
+    </div>
+    <div class="res">
+     <label class="fld">Monto a convertir<input id="cvamt" inputmode="decimal" value="100"></label>
+     <div class="seg" role="group" aria-label="Sentido"><button type="button" id="cv-u" aria-pressed="true">Dólares a soles</button><button type="button" id="cv-s" aria-pressed="false">Soles a dólares</button></div>
+     <div class="lbl">Resultado referencial</div>
+     <div class="big" id="cvout">—</div>
+     <p class="note" id="cvnote"></p>
+    </div>
+   </div>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-rg" aria-labelledby="tab-rg" hidden>
+   <div class="two">
+    <div>
+     <div class="ph2"><h3>¿Qué régimen tributario te toca?</h3><p>Pon cuánto vendes al año y mira en cuáles puedes estar.</p></div>
+     <label class="fld">Tus ventas anuales aproximadas (S/)<input id="ventas" inputmode="numeric" autocomplete="off" value="80 000"></label>
+     <input type="range" id="rango" min="0" max="100" step="1" aria-label="Ajustar ventas anuales">
+     <div class="fld" style="margin-top:12px">Eres</div>
+     <div class="seg" role="group" aria-label="Tipo de contribuyente"><button type="button" id="t-pn" aria-pressed="true">Persona natural</button><button type="button" id="t-em" aria-pressed="false">Empresa (EIRL, SAC)</button></div>
+     <label style="display:flex;gap:10px;align-items:center;font-size:15.5px;cursor:pointer;min-height:44px"><input type="checkbox" id="fact" style="width:20px;height:20px;accent-color:var(--navy)"> Necesito emitir facturas (le vendo a empresas)</label>
+     <p class="src">Topes 2026 con UIT de S/ 5 500 (D. S. N.° 301-2025-EF). Algunas actividades no pueden estar en el Nuevo RUS ni en el RER; el resultado es una guía y la decisión final se toma revisando tu caso.</p>
+    </div>
+    <div>
+     <div class="regs" id="regs" aria-live="polite"></div>
+     <p class="note" id="verdict" style="font-size:15.5px;color:var(--text)"></p>
+     <div class="cta-row"><a class="btn green" id="calcwa" href="#contacto"><svg><use href="#wa"/></svg>Confirma tu régimen con un asesor</a></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-ig" aria-labelledby="tab-ig" hidden>
+   <div class="two">
+    <div>
+     <div class="ph2"><h3>Calcula el IGV de tu venta</h3><p>Útil para poner precios y revisar tus facturas.</p></div>
+     <div class="seg" role="group" aria-label="Tipo de monto"><button type="button" id="ig-b" aria-pressed="true">Tengo el precio sin impuestos</button><button type="button" id="ig-t" aria-pressed="false">Tengo el precio total</button></div>
+     <label class="fld"><span id="ig-lbl">Precio sin impuestos (S/)</span><input id="igamt" inputmode="decimal" value="1 000"></label>
+     <p class="src">El 18 % que se cobra en la factura se reparte entre el IGV y el Impuesto de Promoción Municipal (IPM). Ley N.° 32387: en 2026, 15,5 % de IGV + 2,5 % de IPM; desde 2027, 15 % + 3 %. Los restaurantes, hoteles y alojamientos MYPE tienen una tasa especial que esta calculadora no incluye.</p>
+    </div>
+    <div class="res">
+     <div class="lbl">Total a cobrar</div>
+     <div class="big" id="igtot">—</div>
+     <div class="rows" id="igrows"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-mu" aria-labelledby="tab-mu" hidden>
+   <div class="two">
+    <div>
+     <div class="ph2"><h3>¿Cuánto es la multa si no declaro a tiempo?</h3><p>Infracción del artículo 176, numeral 1, del Código Tributario.</p></div>
+     <label class="fld">Tu régimen<select id="mu-reg"><option value="g">Régimen General o MYPE Tributario</option><option value="e">Régimen Especial (RER)</option></select></label>
+     <label class="fld">Tus ingresos del año anterior<select id="mu-ing"><option value="a">Hasta 19 UIT (S/ 104 500)</option><option value="b">Más de 19 UIT y hasta 150 UIT (S/ 825 000)</option><option value="c">Más de 150 UIT</option></select></label>
+     <label class="fld">¿Cuándo regularizas?<select id="mu-mom"><option value="v">Antes de que SUNAT me notifique</option><option value="i1">Después de la notificación, hasta el 7.° día hábil de la cobranza coactiva</option><option value="i2">Del 8.° al 120.° día hábil de la cobranza coactiva</option></select></label>
+     <div class="fld" style="margin-bottom:6px">¿Pagas la multa rebajada al regularizar?</div>
+     <div class="seg" role="group" aria-label="Pago"><button type="button" id="mu-p1" aria-pressed="true">Sí, la pago</button><button type="button" id="mu-p0" aria-pressed="false">No la pago todavía</button></div>
+    </div>
+    <div class="res">
+     <div class="lbl">Multa estimada</div>
+     <div class="big" id="mu-out">—</div>
+     <div class="rows" id="mu-rows"></div>
+     <p class="note" id="mu-note"></p>
+     <div class="cta-row"><a class="btn green wa" data-msg="Hola DM Contable, tengo declaraciones pendientes y quiero regularizarlas con la menor multa posible." href="#contacto"><svg><use href="#wa"/></svg>Regularízalo con nosotros</a></div>
+    </div>
+   </div>
+   <p class="src">Fuentes: Código Tributario, art. 176 num. 1 y Tablas I y II; Régimen de Gradualidad (R. S. N.° 063-2007/SUNAT, art. 13-B, modificado por las R. S. N.° 078-2021/SUNAT y 000007-2025/SUNAT); UIT 2026 S/ 5 500. A la multa se le suman intereses moratorios desde la fecha de la infracción. Guía referencial: confirma tu caso con un asesor.</p>
+  </div>
+
+  <div class="tpanel" role="tabpanel" id="p-rh" aria-labelledby="tab-rh" hidden>
+   <div class="two">
+    <div>
+     <div class="ph2"><h3>Recibos por honorarios (cuarta categoría)</h3><p>Estima tu impuesto anual y mira si puedes suspender retenciones.</p></div>
+     <label class="fld">Lo que cobras al año con recibos (S/)<input id="rh-amt" inputmode="numeric" value="60 000"><small>Suma de todos tus recibos del año, antes de retenciones.</small></label>
+     <label class="fld">Retenciones que ya te hicieron en el año (S/)<input id="rh-ret" inputmode="numeric" value="0"><small>El 8 % que te descontaron las empresas. Si no sabes, déjalo en 0.</small></label>
+    </div>
+    <div class="res">
+     <div class="lbl">Impuesto anual estimado</div>
+     <div class="big" id="rh-out">—</div>
+     <div class="rows" id="rh-rows"></div>
+     <p class="note" id="rh-note"></p>
+     <div class="cta-row"><a class="btn green wa" data-msg="Hola DM Contable, emito recibos por honorarios y quiero revisar mis impuestos y la suspensión de retenciones." href="#contacto"><svg><use href="#wa"/></svg>Tramita tu suspensión</a></div>
+    </div>
+   </div>
+   <p class="src">Fuentes: TUO de la Ley del Impuesto a la Renta, arts. 45, 46 y 53 (deducción de 20 % hasta 24 UIT, 7 UIT y tasas de 8 % a 30 %); R. S. N.° 000390-2025/SUNAT (montos 2026 para suspender retenciones y pagos a cuenta). Cálculo solo para rentas de cuarta categoría, sin rentas de planilla ni deducciones adicionales de hasta 3 UIT (alquiler, restaurantes, honorarios médicos, etc.), que pueden bajar tu impuesto.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="proceso" aria-labelledby="t-pro">
+ <div class="wrap">
+  <div class="head"><div><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Cómo trabajamos</div><h2 id="t-pro">De la primera consulta a <span class="pf">dormir tranquilo.</span></h2></div></div>
+  <div class="steps">
+   <div class="step"><h3>Nos escribes</h3><p>Por WhatsApp o agendas una cita. Nos cuentas qué haces, cuánto vendes y qué te preocupa.</p></div>
+   <div class="step"><h3>Diagnóstico</h3><p>Revisamos tu RUC, tu régimen y tus declaraciones pasadas para ver si algo está pendiente.</p></div>
+   <div class="step"><h3>Propuesta clara</h3><p>Te decimos qué incluye el servicio y cuánto cuesta al mes, sin letra chica.</p></div>
+   <div class="step"><h3>Al día, cada mes</h3><p>Declaramos a tiempo, te enviamos tus constancias y te avisamos antes de cada vencimiento.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="aprende" aria-labelledby="t-blog">
+ <div class="wrap">
+  <div class="head"><div><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Aprende con DM Contable</div><h2 id="t-blog">Impuestos explicados <span class="pf">en simple.</span></h2></div><p class="lead">Nuestras publicaciones de Facebook, con la explicación completa y la base legal.</p></div>
+  <div class="bgrid" id="blog"></div>
+ </div>
+</section>
+
+<section class="band" id="mito" aria-labelledby="t-quiz">
+ <div class="wrap qgrid">
+  <div>
+   <div class="kick"><span class="chev"><i></i><i></i><i></i></span>Pon a prueba lo que sabes</div>
+   <h2 id="t-quiz">Mito o verdad <span class="pf">tributario.</span></h2>
+   <p class="lead" style="margin-top:16px">Cuatro creencias muy comunes que terminan en multas. ¿Cuántas aciertas?</p>
+   <p class="lead" id="score" style="margin-top:18px;color:var(--goldd);font-weight:700"></p>
+  </div>
+  <div class="qcard">
+   <div class="n" id="qn"></div>
+   <blockquote id="qq"></blockquote>
+   <div class="qbtns"><button type="button" id="bm">✕ Mito</button><button type="button" id="bv">✓ Verdad</button></div>
+   <div class="ans" id="qa" aria-live="polite"></div>
+   <div class="qnav"><button type="button" id="qprev">← Anterior</button><div class="dots" id="qdots"></div><button type="button" id="qnext">Siguiente →</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="novedades" aria-labelledby="t-nov">
+ <div class="wrap">
+  <div class="head"><div><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Novedades tributarias</div><h2 id="t-nov">Lo que cambió y <span class="pf">cómo te afecta.</span></h2></div><p class="lead">Normas de SUNAT y del Estado publicadas en El Peruano, resumidas en simple y con enlace a la fuente oficial.</p></div>
+  <div class="news" id="news"></div>
+ </div>
+</section>
+
+<section class="band" id="testimonios" aria-labelledby="t-tes" hidden>
+ <div class="wrap">
+  <div class="center" style="margin-bottom:30px"><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Testimonios</div><h2 id="t-tes">Lo que dicen <span class="pf">nuestros clientes.</span></h2></div>
+  <div class="tgrid2" id="tes"></div>
+ </div>
+</section>
+
+<section class="band" id="cotiza" aria-labelledby="t-cot">
+ <div class="wrap qgrid2">
+  <div>
+   <div class="kick"><span class="chev"><i></i><i></i><i></i></span>Cotiza tu servicio</div>
+   <h2 id="t-cot">Cuéntanos de tu negocio y te enviamos <span class="pf">tu propuesta.</span></h2>
+   <p class="lead" style="margin-top:16px">Llena estos datos y se abrirá WhatsApp con tu mensaje listo para enviar. El precio depende de tu régimen, cuántos comprobantes emites y si tienes trabajadores.</p>
+   <div class="chips" aria-label="Rubros que atendemos"><span>Bodegas y comercio</span><span>Restaurantes</span><span>Servicios profesionales</span><span>Transporte</span><span>Construcción</span><span>Ventas por internet</span><span>Salud y belleza</span><span>Talleres y manufactura</span><span>Inmobiliarias</span><span>Emprendedores que recién inician</span></div>
+  </div>
+  <form class="form" id="cotform" novalidate>
+   <h3>Solicitar cotización</h3>
+   <p>Sin compromiso. Respondemos dentro del horario de atención.</p>
+   <label class="fld">Tu nombre<input id="c-nom" autocomplete="name" required></label>
+   <div class="f2">
+    <label class="fld">Eres<select id="c-tipo"><option>Persona natural con negocio</option><option>Empresa (EIRL, SAC, SRL)</option><option>Trabajador independiente (recibos por honorarios)</option><option>Aún no tengo RUC</option></select></label>
+    <label class="fld">Servicio que necesitas<select id="c-svc"></select></label>
+   </div>
+   <div class="f2">
+    <label class="fld">Comprobantes al mes<select id="c-comp"><option>Menos de 30</option><option>Entre 30 y 100</option><option>Entre 100 y 300</option><option>Más de 300</option><option>No sé todavía</option></select></label>
+    <label class="fld">Trabajadores en planilla<select id="c-trab"><option>Ninguno</option><option>1 a 5</option><option>6 a 20</option><option>Más de 20</option></select></label>
+   </div>
+   <label class="fld">Rubro o comentario (opcional)<textarea id="c-msg" placeholder="Ej.: tengo una bodega y vendo con boletas y facturas"></textarea></label>
+   <button class="btn green" type="submit"><svg><use href="#wa"/></svg>Enviar por WhatsApp</button>
+   <div class="err" id="c-err" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<section class="band alt" id="preguntas" aria-labelledby="t-faq">
+ <div class="wrap fgrid">
+  <div><div class="kick"><span class="chev"><i></i><i></i><i></i></span>Preguntas frecuentes</div><h2 id="t-faq">Lo que más <span class="pf">nos preguntan.</span></h2><p class="lead" style="margin-top:16px">¿Tu duda no está aquí? Escríbenos y te respondemos por WhatsApp.</p><div class="cta-row"><a class="btn green wa" data-msg="Hola DM Contable, tengo una consulta:" href="#contacto"><svg><use href="#wa"/></svg>Hacer una consulta</a></div></div>
+  <div class="faqs" id="faqs"></div>
+ </div>
+</section>
+
+<section class="band final" id="contacto" aria-labelledby="t-fin">
+ <div class="wrap">
+  <div class="kick" style="justify-content:center"><span class="chev"><i></i><i></i><i></i></span>Empecemos</div>
+  <h2 id="t-fin">Pon tu negocio en orden <span class="pf">desde este mes.</span></h2>
+  <p class="lead">Cuéntanos tu caso por WhatsApp o agenda una cita: tu nombre, si eres persona o empresa y en qué te ayudamos.</p>
+  <div class="ctas"><a class="btn green wa" data-msg="Hola DM Contable, quiero poner mi negocio en orden. Mi nombre es " href="#contacto"><svg><use href="#wa"/></svg>Escribir por WhatsApp</a><button class="btn navyb" type="button" data-cita>Agendar una cita</button></div>
+  <div class="num wanum"></div>
+  <div class="hrs">Lunes a viernes 9:00 a 18:00 · Sábados 9:00 a 13:00 · Atención virtual a todo el Perú</div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fcols">
+   <div><a class="brand" href="#inicio" aria-label="DM Contable, inicio"><span class="logo"><img src="dm.webp" alt="" width="46" height="30"></span><span><b>DM CONTABLE</b><small>Asesoría contable y tributaria</small></span></a><p style="color:#c9d4e6;font-size:15px;margin-top:16px;max-width:38ch">Contabilidad y tributación para emprendedores y empresas. Te explicamos SUNAT en simple.</p></div>
+   <div><h4>Servicios</h4><ul id="fsvc"></ul></div>
+   <div><h4>Herramientas</h4><ul><li><a href="#herramientas" data-go="cr">Vencimientos SUNAT</a></li><li><a href="#herramientas" data-go="tc">Tipo de cambio</a></li><li><a href="#herramientas" data-go="ig">Calculadora de IGV</a></li><li><a href="#herramientas" data-go="mu">Multa por no declarar</a></li><li><a href="#herramientas" data-go="rh">Recibos por honorarios</a></li><li><a href="#aprende">Aprende</a> · <a href="#novedades">Novedades</a></li></ul></div>
+   <div><h4>Contacto</h4><ul><li><a class="wa wanum" data-msg="Hola DM Contable" href="#contacto"></a></li><li><a href="mailto:dmcontableytributario@gmail.com">dmcontableytributario@gmail.com</a></li><li><a href="https://www.facebook.com/dmcontable.pe" target="_blank" rel="noopener">facebook.com/dmcontable.pe</a></li><li>Atención virtual a todo el Perú</li></ul></div>
+  </div>
+  <div class="fbot"><span>© <span id="yr">2026</span> DM Contable. Todos los derechos reservados.</span><span>La información de este sitio es orientativa y no reemplaza una asesoría personalizada.</span></div>
+ </div>
+</footer>
+
+<div class="fabs">
+ <button class="fab-c" type="button" data-cita aria-label="Agendar cita"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agendar cita</span></button>
+ <a class="fab wa" data-msg="Hola DM Contable, quiero hacer una consulta." href="#contacto" aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
+</div>
+
+<dialog id="dcita" aria-labelledby="dc-t">
+ <form class="dlg" id="citaform" method="dialog" novalidate>
+  <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+  <h3 id="dc-t">Agenda tu cita virtual</h3>
+  <p>Elige el día y la hora. Se abrirá WhatsApp con tu solicitud y te confirmamos la cita.</p>
+  <label class="fld">Tu nombre<input id="ct-nom" autocomplete="name"></label>
+  <label class="fld">Día<input type="date" id="ct-dia"><small id="ct-dnote"></small></label>
+  <div class="fld" style="margin-bottom:4px">Hora</div>
+  <div class="slots" id="ct-slots" role="group" aria-label="Hora de la cita"></div>
+  <div class="f2" style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+   <label class="fld">Cómo prefieres<select id="ct-mod"><option>Videollamada</option><option>Llamada telefónica</option><option>Por WhatsApp</option></select></label>
+   <label class="fld">Tema<select id="ct-tema"></select></label>
+  </div>
+  <button class="btn green" type="submit" style="width:100%"><svg><use href="#wa"/></svg>Solicitar cita por WhatsApp</button>
+  <div class="err" id="ct-err" aria-live="polite"></div>
+ </form>
+</dialog>
+
+<dialog id="dart" class="art" aria-labelledby="da-t">
+ <div class="dlg" id="artbody"></div>
+</dialog>
+
+<script>
+{
+/* ====== CAMBIA AQUÍ TU NÚMERO DE WHATSAPP (solo dígitos, con 51 delante) ====== */
+const WA = "51932089845";
+const WA_TXT = "+51 932 089 845";
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const waLink = m => "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+const setWa = (a, m) => { a.href = waLink(m); a.target = "_blank"; a.rel = "noopener"; };
+const wireWa = () => $$("a.wa").forEach(a => setWa(a, a.dataset.msg || "Hola DM Contable"));
+$$(".wanum").forEach(e => e.textContent = WA_TXT);
+$("#yr").textContent = new Date().getFullYear();
+const soles = n => "S/ " + n.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = v => Number(String(v).replace(/\s/g, "").replace(/,/g, ".").replace(/[^\d.]/g, "")) || 0;
+const UITV = 5500;
+
+const menu = $("#menu"), links = $("#links");
+menu.addEventListener("click", () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", false); } });
+
+const words = ["Declaraciones mensuales", "Renta anual", "Planillas y PLAME", "Constitución de empresas", "Facturación electrónica y SIRE", "Contabilidad y libros electrónicos", "Defensa ante SUNAT", "Recibos por honorarios", "Atención a todo el Perú"];
+$("#strip").innerHTML = words.concat(words).map(w => "<span>" + w + "</span>").join("");
+const I = {
+ doc: "M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6",
+ chart: "M4 20h16 M7 16v-4 M11 16V8 M15 16v-6 M19 16V5",
+ build: "M4 21V8l6-4v17 M10 21V10l10 3v8 M7 10v.01 M7 14v.01 M14 15v.01 M17 15v.01",
+ users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c0-4 3-6 7-6s7 2 7 6 M16 3.5a4 4 0 0 1 0 7.5 M22 21c0-3-1.5-5-4-5.6",
+ book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5 M9 8h6",
+ shield: "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z M8.5 12l2.5 2.5 4.5-5",
+ compass: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z",
+ receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6 M9 16h3"
+};
+const svc = [
+ ["doc", "Declaraciones mensuales", "IGV y renta cada mes según el último dígito de tu RUC, con la constancia en tu WhatsApp.", 1],
+ ["chart", "Renta anual", "Para personas y empresas. Aprovechamos tus gastos deducibles y pedimos tu devolución si te corresponde.", 1],
+ ["build", "Constitución de empresas", "EIRL o SAC: te decimos cuál conviene, armamos la minuta y te dejamos con RUC y régimen listos."],
+ ["users", "Planillas y PLAME", "Boletas de pago, CTS, gratificaciones y EsSalud de tus trabajadores sin errores ni multas laborales."],
+ ["book", "Contabilidad y libros electrónicos", "Registro de ventas y compras, PLE y estados financieros al día para que tu crédito fiscal no se caiga."],
+ ["compass", "Facturación electrónica y SIRE", "Te dejamos emitiendo facturas y boletas electrónicas y cuadramos tu SIRE cada mes."],
+ ["receipt", "Recibos por honorarios", "Suspensión de retenciones de cuarta categoría para que cobres el 100 % de tu recibo."],
+ ["shield", "Fiscalizaciones y cartas SUNAT", "Respondemos cartas inductivas, esquelas y requerimientos dentro del plazo."]
+];
+
+const UIT = 5500, fmt0 = n => "S/ " + Math.round(n).toLocaleString("es-PE").replace(/,/g, " ");
+const regs = [
+ { k: "Nuevo RUS", d: "Cuota fija de S/ 20 o S/ 50 al mes. Solo boletas.", ok: (v, t, f) => t === "pn" && !f && v <= 96000, why: (v, t, f) => t !== "pn" ? "Solo personas naturales" : f ? "No permite emitir facturas" : "Tope S/ 96 000 al año" },
+ { k: "Régimen Especial (RER)", d: "1,5 % de tus ventas cada mes, más IGV.", ok: v => v <= 525000, why: () => "Tope S/ 525 000 al año" },
+ { k: "Régimen MYPE Tributario", d: "Renta mensual desde 1 %, anual de 10 % sobre las primeras 15 UIT de utilidad, más IGV.", ok: v => v <= 1700 * UIT, why: () => "Tope 1 700 UIT (" + fmt(1700 * UIT) + ")" },
+ { k: "Régimen General", d: "29,5 % sobre la utilidad anual, más IGV. Sin tope de ventas.", ok: () => true, why: () => "" }
+];
+
+const COLS = ["0", "1", "2 y 3", "4 y 5", "6 y 7", "8 y 9", "Buenos contrib."];
+const colOf = d => d === "BC" ? 6 : [0, 1, 2, 2, 3, 3, 4, 4, 5, 5][d];
+/* [mes de vencimiento (1-12, 13 = enero 2027), días por columna] para los periodos enero a diciembre 2026 */
+const MENS = [[2, [16, 17, 18, 19, 20, 23, 24]], [3, [16, 17, 18, 19, 20, 23, 24]], [4, [17, 20, 21, 22, 23, 24, 27]], [5, [18, 19, 20, 21, 22, 25, 26]], [6, [15, 16, 17, 18, 19, 22, 23]], [7, [15, 16, 17, 20, 21, 22, 24]], [8, [18, 19, 20, 21, 24, 25, 26]], [9, [15, 16, 17, 18, 21, 22, 23]], [10, [16, 19, 20, 21, 22, 23, 26]], [11, [16, 17, 18, 19, 20, 23, 24]], [12, [17, 18, 21, 22, 23, 24, 28]], [13, [18, 19, 20, 21, 22, 25, 26]]];
+const REGS = [[2, [13, 16, 17, 18, 19, 20, 23]], [3, [13, 16, 17, 18, 19, 20, 23]], [4, [16, 17, 20, 21, 22, 23, 24]], [5, [15, 18, 19, 20, 21, 22, 25]], [6, [12, 15, 16, 17, 18, 19, 22]], [7, [14, 15, 16, 17, 20, 21, 22]], [8, [17, 18, 19, 20, 21, 24, 25]], [9, [14, 15, 16, 17, 18, 21, 22]], [10, [15, 16, 19, 20, 21, 22, 23]], [11, [13, 16, 17, 18, 19, 20, 23]], [12, [16, 17, 18, 21, 22, 23, 24]], [13, [15, 18, 19, 20, 21, 22, 25]]];
+/* renta anual 2025: [mes, día] por dígito 0-9 y buenos contribuyentes */
+const RG = [[3, 26], [3, 27], [3, 30], [3, 31], [4, 1], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [4, 13]];
+const RM = [[5, 27], [5, 28], [5, 29], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 8], [6, 9], [6, 10]];
+const vd = (m, d) => new Date(m > 12 ? 2027 : 2026, (m - 1) % 12, d);
+const MC = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Set", "Oct", "Nov", "Dic"];
+const corta = dt => String(dt.getDate()).padStart(2, "0") + " " + MC[dt.getMonth()];
+const hoy = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const faltan = dt => Math.round((dt - hoy()) / 864e5);
+const cuenta = k => k === 0 ? "Vence hoy" : k === 1 ? "Vence mañana" : "Faltan " + k + " días";
+let dig = "0"; try { dig = localStorage.getItem("dm_ruc") ?? "0"; } catch (x) {} dig = dig === "BC" ? "BC" : +dig;
+let tab = "m";
+const dg = $("#digits");
+dg.insertAdjacentHTML("beforeend", '<span style="font-weight:700;color:var(--navy);font-size:14px;margin-right:6px">Último dígito de tu RUC:</span>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => '<button type="button" data-d="' + d + '">' + d + "</button>").join("") + '<button type="button" class="bc" data-d="BC">Buen contribuyente</button>');
+dg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; dig = b.dataset.d === "BC" ? "BC" : +b.dataset.d; try { localStorage.setItem("dm_ruc", dig); } catch (x) {} crono(); });
+document.querySelectorAll(".subt button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.t; document.querySelectorAll(".subt button").forEach(x => x.setAttribute("aria-selected", x === b)); crono(); }));
+const SRC = '<p class="src">Fuente: cronogramas oficiales en <a href="https://www.sunat.gob.pe/orientacion/cronogramas/" target="_blank" rel="noopener">sunat.gob.pe</a>. SUNAT puede prorrogar vencimientos para zonas en emergencia; revisa siempre la publicación oficial.</p>';
+
+function tabla(D, tit) {
+ const c = colOf(dig), t = hoy();
+ const nx = D.findIndex(r => vd(r[0], r[1][c]) >= t);
+ let box;
+ if (nx < 0) box = '<div class="next info"><p><strong>SUNAT aún no publica el cronograma 2027.</strong> Lo agregaremos apenas salga en la fuente oficial.</p></div>';
+ else { const dt = vd(D[nx][0], D[nx][1][c]), k = faltan(dt); box = '<div class="next"><div class="d"><b>' + dt.getDate() + "</b><small>" + MC[dt.getMonth()] + " " + dt.getFullYear() + "</small></div><p>" + tit + " del periodo <strong>" + MESES[nx] + " 2026</strong>: " + larga(dt) + ". <strong>" + cuenta(k) + ".</strong></p></div>"; }
+ const head = "<tr><th>Periodo</th>" + COLS.map((h, i) => '<th class="' + (i === c ? "sel" : "") + '">' + h + "</th>").join("") + "</tr>";
+ const rows = D.map((r, i) => '<tr class="' + (i === nx ? "now" : vd(r[0], r[1][c]) < t ? "past" : "") + '"><td>' + MESES[i][0].toUpperCase() + MESES[i].slice(1) + " 2026</td>" + r[1].map((d, j) => '<td class="' + (j === c ? "sel" : "") + '">' + corta(vd(r[0], d)) + "</td>").join("") + "</tr>").join("");
+ return box + '<div class="tw m"><table><caption class="sr">' + tit + " 2026 por último dígito del RUC</caption><thead>" + head + "</thead><tbody>" + rows + "</tbody></table></div><p class=\"src\" style=\"margin-top:10px\">El periodo diciembre 2026 vence en enero de 2027.</p>";
+}
+
+function crono() {
+ dg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.d) === String(dig)));
+ dg.style.display = tab === "l" ? "none" : "";
+ let h = "";
+ if (tab === "m") h = '<p class="note" style="margin:0 0 12px">Declaración y pago de IGV y renta mensual (PDT 621), planilla electrónica PLAME e ITF.</p>' + tabla(MENS, "Tu declaración mensual");
+ if (tab === "r") h = '<p class="note" style="margin:0 0 12px">Fecha máxima de atraso del Registro de Ventas y del Registro de Compras electrónicos (SIRE o PLE).</p>' + tabla(REGS, "Tus registros electrónicos");
+ if (tab === "a") {
+  const i = dig === "BC" ? 10 : dig, g = vd(RG[i][0], RG[i][1]), m = vd(RM[i][0], RM[i][1]);
+  h = '<div class="next info"><p><strong>La declaración anual de renta 2026 se presenta en 2027.</strong> SUNAT aún no publica su cronograma; lo agregaremos apenas salga. Como referencia, así fue el de la renta 2025.</p></div>' +
+   '<div class="tw"><table><caption class="sr">Renta anual 2025</caption><thead><tr><th>Último dígito del RUC</th><th>Régimen general</th><th>Personas naturales y MYPE</th></tr></thead><tbody>' +
+   RG.map((r, j) => '<tr class="' + (j === i ? "now" : "") + '"><td>' + (j === 10 ? "Buenos contribuyentes" : j) + '</td><td class="' + (j === i ? "sel" : "") + '">' + larga(vd(r[0], r[1])) + '</td><td class="' + (j === i ? "sel" : "") + '">' + larga(vd(RM[j][0], RM[j][1])) + "</td></tr>").join("") +
+   '</tbody></table></div><p class="src">Renta anual 2025: cronograma de la R. S. N.° 000386-2025/SUNAT. La columna de personas naturales y MYPE aplica a quienes cumplen las condiciones de esa resolución (MYPE según la Ley N.° 31940).</p>';
+ }
+ if (tab === "l") {
+  const t = hoy(), nd = m => { const d = new Date(t.getFullYear(), m - 1, 15); if (d < t) d.setFullYear(d.getFullYear() + 1); return d; };
+  const L = [[nd(5), "CTS de mayo", "Depósito en la cuenta CTS de cada trabajador.", "D. S. N.° 001-97-TR, art. 22"], [nd(7), "Gratificación de julio", "Pago de la gratificación por Fiestas Patrias.", "Ley N.° 27735, art. 5"], [nd(11), "CTS de noviembre", "Depósito en la cuenta CTS de cada trabajador.", "D. S. N.° 001-97-TR, art. 22"], [nd(12), "Gratificación de diciembre", "Pago de la gratificación por Navidad.", "Ley N.° 27735, art. 5"]].sort((a, b) => a[0] - b[0]);
+  h = '<p class="note" style="margin:0 0 12px">Fechas límite de cada año para empleadores del régimen laboral general. El PLAME mensual vence según el cronograma de declaración mensual.</p><div class="law">' +
+   L.map(x => { const k = faltan(x[0]); return "<div><b>15 " + MC[x[0].getMonth()] + "<small>" + x[0].getFullYear() + "</small></b><p><strong>" + x[1] + "</strong> · " + x[2] + (k <= 60 ? ' <strong style="color:var(--gold2)">(' + cuenta(k) + ")</strong>" : "") + "<small>Hasta el 15 de " + MESES[x[0].getMonth()] + ". " + x[3] + ".</small></p></div>"; }).join("") + "</div>";
+ }
+ $("#crono").innerHTML = h + (tab === "l" ? "" : SRC);
+}
+
+const Q = [
+ ["Si no vendí nada este mes, no tengo que declarar.", "M", "Si tu RUC está activo, debes declarar aunque sea en cero. Si no lo haces, SUNAT te pone multa."],
+ ["Con una boleta puedo usar el IGV como crédito fiscal.", "M", "El crédito fiscal se sustenta con factura. La boleta no te permite descontar el IGV de tus compras."],
+ ["Si cierro mi negocio, basta con dejar de declarar.", "M", "Tienes que dar de baja tu RUC. Mientras siga activo, las obligaciones y las multas siguen corriendo."],
+ ["En el Nuevo RUS la cuota mensual ya incluye el IGV.", "V", "La cuota de S/ 20 o S/ 50 reemplaza al IGV y a la renta, por eso no pagas IGV aparte."]
+];
+let qi = 0; const ans = Q.map(() => null);
+function q() {
+ const [t, c, e] = Q[qi], a = ans[qi];
+ $("#qn").textContent = "Pregunta " + (qi + 1) + " de " + Q.length;
+ $("#qq").textContent = "«" + t + "»";
+ [["#bm", "M"], ["#bv", "V"]].forEach(([s, v]) => { const b = $(s); b.disabled = a !== null; b.className = a === null ? "" : v === c ? "right" : "wrong"; });
+ const box = $("#qa");
+ if (a === null) box.className = "ans"; else { box.className = "ans show"; box.innerHTML = "<b>" + (a === c ? "¡Correcto! " : "¡Uy! ") + "Es " + (c === "M" ? "mito" : "verdad") + ".</b> " + e; }
+ $("#qdots").innerHTML = Q.map((_, i) => '<i class="' + (ans[i] !== null || i === qi ? "on" : "") + '"></i>').join("");
+ $("#qprev").disabled = qi === 0; $("#qnext").disabled = qi === Q.length - 1;
+ const done = ans.filter(x => x !== null).length, hit = ans.filter((x, i) => x === Q[i][1]).length;
+ $("#score").textContent = done === Q.length ? "Acertaste " + hit + " de " + Q.length + ". " + (hit === Q.length ? "¡Nivel experto! Igual te ayudamos a que nada se te pase." : "Tranquilo: para eso estamos.") : done ? "Llevas " + hit + " de " + done + " correctas." : "";
+}
+const pick = v => { ans[qi] = v; q(); };
+$("#bm").addEventListener("click", () => pick("M"));
+$("#bv").addEventListener("click", () => pick("V"));
+$("#qprev").addEventListener("click", () => { qi--; q(); });
+$("#qnext").addEventListener("click", () => { qi++; q(); });
+q();
+
+
+const F = [
+ ["¿Cuál es la diferencia entre contabilidad y tributación?", "La contabilidad registra y ordena todo lo que pasa en tu negocio (ventas, gastos, deudas, bienes) para saber si ganas o pierdes. La tributación usa esa información para calcular, declarar y pagar tus impuestos a SUNAT. Ojo: no todo gasto contable se puede deducir para impuestos."],
+ ["Me llegó una carta de SUNAT, ¿qué hago?", "Primero identifica qué es: una carta inductiva te invita a corregir, una esquela te pide información y un requerimiento de fiscalización es formal y tiene plazo. No la ignores, porque los plazos corren desde que llega a tu buzón SOL. Envíanos una foto por WhatsApp y te decimos cómo responder."],
+ ["Emito recibos por honorarios, ¿cómo evito la retención del 8 %?", "Si emites un recibo por más de S/ 1 500 a una empresa, te retienen el 8 %. Si en el año no vas a superar S/ 48 125 (monto 2026), puedes pedir a SUNAT la suspensión de retenciones y cobrar el 100 %. Lo tramitamos por ti."],
+ ["¿Puedo deducir gastos en mi renta anual?", "Sí. Si trabajas en planilla o emites recibos, puedes deducir hasta 3 UIT por alquiler de vivienda, consumos en restaurantes y hoteles, honorarios de médicos y profesionales, y aportes a EsSalud de trabajadoras del hogar, siempre con comprobante electrónico. Si te retuvieron de más, SUNAT te devuelve la diferencia."],
+ ["¿Me conviene ser persona natural con negocio o crear una empresa?", "Como persona natural con negocio arrancas rápido y barato, pero respondes con tu patrimonio personal. Con una EIRL o SAC separas tu patrimonio del negocio y das más confianza a clientes y bancos. Te recomendamos uno u otro según tu rubro y tus ventas."],
+ ["¿Cuándo vence mi declaración mensual?", "Depende del último dígito de tu RUC. En la sección Herramientas SUNAT de esta página eliges tu dígito y te mostramos tu próxima fecha según el cronograma oficial. Si eres cliente, además te avisamos por WhatsApp antes de que venza."],
+ ["¿Qué pasa si no presento mi declaración a tiempo?", "No presentar la declaración dentro del plazo es una infracción del artículo 176, numeral 1, del Código Tributario. La multa es de 1 UIT (S/ 5 500 en 2026) en el Régimen General y en el Régimen MYPE Tributario, y de 50 % de la UIT en el Régimen Especial. Si la regularizas por tu cuenta antes de que SUNAT te notifique, la multa puede rebajarse mucho gracias al régimen de gradualidad. Escríbenos y la regularizamos contigo."],
+ ["¿Atienden fuera de Lima?", "Sí. Trabajamos de forma virtual con clientes de todo el Perú: todo se coordina por WhatsApp y los trámites se hacen en línea con SUNAT."]
+];
+const COLORS = [["--c2", "--c2b"], ["--c1", "--c1b"], ["--c4", "--c4b"], ["--c3", "--c3b"], ["--c6", "--c6b"], ["--c1", "--c1b"], ["--c2", "--c2b"], ["--c5", "--c5b"]];
+$("#svcgrid").innerHTML = svc.map((s, i) => '<article class="card"><span class="ic" style="background:var(' + COLORS[i][1] + ');color:var(' + COLORS[i][0] + ')"><svg viewBox="0 0 24 24"><path d="' + I[s[0]] + '"/></svg></span><h3>' + s[1] + "</h3><p>" + s[2] + '</p><a class="wa" data-msg="Hola DM Contable, quiero información sobre: ' + s[1] + '." href="#contacto">Consultar este servicio <span>→</span></a></article>').join("");
+$("#fsvc").innerHTML = svc.slice(0, 5).map(s => '<li><a href="#servicios">' + s[1] + "</a></li>").join("");
+
+/* ====== ¿te suena familiar? ====== */
+const P = [
+ ["Te llegó una carta, esquela o requerimiento de SUNAT y no sabes qué significa.", "Te explicamos qué es, qué plazo tienes y la respondemos por ti a tiempo."],
+ ["Declaras a última hora o se te pasó la fecha de vencimiento.", "Te avisamos por WhatsApp antes de tu fecha, según el último dígito de tu RUC."],
+ ["No sabes si estás en el régimen tributario que más te conviene.", "Comparamos los regímenes con tus números reales y te decimos cuál te deja pagar lo justo."],
+ ["Tus compras no te sirven como crédito fiscal porque la factura llegó mal o tarde.", "Revisamos tus compras cada mes en el SIRE antes de declarar para que no pierdas tu IGV."],
+ ["Quieres formalizarte o crear tu empresa, pero no sabes por dónde empezar.", "Te acompañamos desde el RUC hasta tu primera factura electrónica, paso a paso."],
+ ["Tienes trabajadores y no tienes claro cuánto pagar de CTS, gratificación o EsSalud.", "Calculamos tu planilla, presentamos el PLAME y te damos las boletas de pago listas."]
+];
+const ck = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+$("#pains").innerHTML = P.map(p => '<article class="pain"><p class="q"><span>!</span>' + p[0] + '</p><p class="a">' + ck + "<span>" + p[1] + "</span></p></article>").join("");
+
+/* ====== centro de herramientas: pestañas ====== */
+const tabs = [...$$(".ttabs button")];
+function showTool(id, focus) {
+ tabs.forEach(b => { const on = b.dataset.p === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("#p-" + b.dataset.p).hidden = !on; });
+ if (focus) $("#tab-" + id).focus();
+}
+tabs.forEach((b, i) => {
+ b.addEventListener("click", () => showTool(b.dataset.p));
+ b.addEventListener("keydown", e => { const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (k) { e.preventDefault(); showTool(tabs[(i + k + tabs.length) % tabs.length].dataset.p, true); } });
+});
+$$("[data-go]").forEach(a => a.addEventListener("click", () => showTool(a.dataset.go)));
+showTool("cr");
+
+/* ====== tipo de cambio (BCRP, cierre SBS) ====== */
+let TC = null, cvDir = "u";
+const fd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "setiembre", "octubre", "noviembre", "diciembre"];
+const larga = d => DIAS[d.getDay()] + " " + d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear();
+function conv() {
+ if (!TC) { $("#cvout").textContent = "—"; $("#cvnote").textContent = "El conversor se activa cuando carga el tipo de cambio."; return; }
+ const a = num($("#cvamt").value);
+ if (cvDir === "u") { $("#cvout").textContent = soles(a * TC.compra); $("#cvnote").textContent = "US$ " + a.toLocaleString("es-PE") + " × " + TC.compra.toFixed(3) + " (compra). Referencial: cada banco o casa de cambio aplica su propia tasa."; }
+ else { $("#cvout").textContent = "US$ " + (a / TC.venta).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); $("#cvnote").textContent = "S/ " + a.toLocaleString("es-PE") + " ÷ " + TC.venta.toFixed(3) + " (venta). Referencial: cada banco o casa de cambio aplica su propia tasa."; }
+}
+$("#cvamt").addEventListener("input", conv);
+const cvSet = d => { cvDir = d; $("#cv-u").setAttribute("aria-pressed", d === "u"); $("#cv-s").setAttribute("aria-pressed", d === "s"); conv(); };
+$("#cv-u").addEventListener("click", () => cvSet("u")); $("#cv-s").addEventListener("click", () => cvSet("s"));
+(async () => {
+ try {
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 9000);
+  const r = await fetch("/.netlify/functions/tc", { signal: ctl.signal }).catch(() => ({ json: async () => null }));
+  let j = null; try { j = await r.json(); } catch (x) {}
+  if (!j || !(j.compra > 0) || !(j.venta > 0) || !j.fecha) j = window.TC_DEMO;
+  if (!j) throw 0;
+  TC = j;
+  $$('[data-tc="c"]').forEach(e => e.textContent = j.compra.toFixed(3));
+  $$('[data-tc="v"]').forEach(e => e.textContent = j.venta.toFixed(3));
+  $("#tcdate").textContent = "Cierre SBS del " + larga(fd(j.fecha));
+ } catch (e) {
+  $("#tcdate").innerHTML = 'No pudimos cargar la cotización en este momento. <a href="https://e-consulta.sunat.gob.pe/cl-at-ittipcam/tcS01Alias" target="_blank" rel="noopener" style="color:var(--c1)">Ver en SUNAT</a>';
+  $("#tcmini").style.display = "none";
+ }
+ conv();
+})();
+
+/* ====== régimen ====== */
+const fmt = n => "S/ " + Math.round(n).toLocaleString("es-PE").replace(/,/g, " ");
+const toR = v => Math.round(Math.sqrt(Math.min(v, 2000000) / 2000000) * 100);
+const fromR = r => Math.round(((r / 100) ** 2 * 2000000) / 1000) * 1000;
+let tipo = "pn";
+const vIn = $("#ventas"), rIn = $("#rango"), fact = $("#fact");
+const parse = () => Number(vIn.value.replace(/\D/g, "")) || 0;
+function calc() {
+ const v = parse(), f = fact.checked;
+ const res = regs.map(r => ({ r, ok: r.ok(v, tipo, f) }));
+ $("#regs").innerHTML = res.map(x => '<div class="reg ' + (x.ok ? "ok" : "no") + '"><span class="dot"></span><div><b>' + x.r.k + "</b><small>" + x.r.d + "</small></div><em>" + (x.ok ? "Puedes acogerte" : x.r.why(v, tipo, f)) + "</em></div>").join("");
+ const okN = res.filter(x => x.ok).length;
+ $("#verdict").innerHTML = "Con ventas de <strong>" + fmt(v) + "</strong> al año puedes estar en <strong>" + okN + (okN === 1 ? " régimen" : " regímenes") + "</strong>. El que más te conviene depende de tus gastos y márgenes: lo calculamos contigo con tus números reales.";
+ setWa($("#calcwa"), "Hola DM Contable, usé la calculadora de régimen. Soy " + (tipo === "pn" ? "persona natural" : "empresa") + ", vendo aprox. " + fmt(v) + " al año" + (f ? " y emito facturas" : "") + ". ¿Qué régimen me conviene?");
+}
+vIn.addEventListener("input", () => { const v = Math.min(parse(), 99999999); vIn.value = v ? v.toLocaleString("es-PE").replace(/,/g, " ") : ""; rIn.value = toR(v); calc(); });
+rIn.addEventListener("input", () => { vIn.value = fromR(+rIn.value).toLocaleString("es-PE").replace(/,/g, " "); calc(); });
+fact.addEventListener("change", calc);
+const seg = t => { tipo = t; $("#t-pn").setAttribute("aria-pressed", t === "pn"); $("#t-em").setAttribute("aria-pressed", t === "em"); calc(); };
+$("#t-pn").addEventListener("click", () => seg("pn"));
+$("#t-em").addEventListener("click", () => seg("em"));
+rIn.value = toR(parse()); calc();
+
+/* ====== IGV + IPM (Ley N.° 32387) ====== */
+const TASAS = { 2026: [15.5, 2.5], 2027: [15, 3], 2028: [14.5, 3.5], 2029: [14, 4] };
+const yr = Math.min(Math.max(new Date().getFullYear(), 2026), 2029), [tIGV, tIPM] = TASAS[yr];
+const pct = x => String(x).replace(".", ",") + " %";
+let igMode = "b";
+const r2 = x => Math.round(x * 100) / 100;
+function igv() {
+ const a = num($("#igamt").value);
+ let base, ig, ip, tot;
+ if (igMode === "b") { base = a; ig = r2(base * tIGV / 100); ip = r2(base * tIPM / 100); tot = r2(base + ig + ip); }
+ else { tot = a; base = r2(tot / 1.18); ig = r2(base * tIGV / 100); ip = r2(tot - base - ig); }
+ $("#igtot").textContent = soles(tot);
+ $("#igrows").innerHTML = "<div><span>Valor de venta (sin impuestos)</span><b>" + soles(base) + "</b></div><div><span>IGV " + pct(tIGV) + "</span><b>" + soles(ig) + "</b></div><div><span>IPM " + pct(tIPM) + "</span><b>" + soles(ip) + '</b></div><div class="tot"><span>Total (18 %)</span><b>' + soles(tot) + "</b></div>";
+}
+const igSet = m => { igMode = m; $("#ig-b").setAttribute("aria-pressed", m === "b"); $("#ig-t").setAttribute("aria-pressed", m === "t"); $("#ig-lbl").textContent = m === "b" ? "Precio sin impuestos (S/)" : "Precio total con impuestos (S/)"; igv(); };
+$("#ig-b").addEventListener("click", () => igSet("b")); $("#ig-t").addEventListener("click", () => igSet("t"));
+$("#igamt").addEventListener("input", igv); igv();
+
+/* ====== multa art. 176.1 con gradualidad (art. 13-B, R. S. 063-2007/SUNAT) ====== */
+let muPago = true;
+const GRAD = { a: { v: [100, 100], i1: [98, 99], i2: [96, 97] }, b: { v: [100, 100], i1: [90, 95] } }; /* [sin pago, con pago] */
+function multa() {
+ const reg = $("#mu-reg").value, ing = $("#mu-ing").value, mom = $("#mu-mom").value;
+ const base = reg === "g" ? UITV : UITV / 2;
+ $("#mu-p1").parentElement.style.display = mom === "v" ? "none" : "";
+ $("#mu-p1").parentElement.previousElementSibling.style.display = mom === "v" ? "none" : "";
+ const g = GRAD[ing] && GRAD[ing][mom];
+ const rows = "<div><span>Multa sin rebaja (" + (reg === "g" ? "1 UIT" : "50 % de la UIT") + ")</span><b>" + soles(base) + "</b></div>";
+ if (!g) {
+  $("#mu-out").textContent = "Revisemos tu caso";
+  $("#mu-rows").innerHTML = rows;
+  $("#mu-note").innerHTML = ing === "c" ? "Con ingresos mayores a 150 UIT se aplica la gradualidad general del reglamento, que depende de cómo y cuándo subsanes. Escríbenos y te decimos el monto exacto." : "En este plazo la rebaja depende de criterios adicionales del reglamento. Escríbenos y te decimos el monto exacto.";
+  return;
+ }
+ const reb = g[mom === "v" ? 1 : muPago ? 1 : 0], fin = r2(base * (100 - reb) / 100);
+ $("#mu-out").textContent = soles(fin);
+ $("#mu-rows").innerHTML = rows + "<div><span>Rebaja por gradualidad</span><b>" + reb + " %</b></div><div class=\"tot\"><span>Multa a pagar</span><b>" + soles(fin) + "</b></div>";
+ $("#mu-note").innerHTML = mom === "v" ? "<span class=\"pill g\">Mejor opción</span> Si presentas la declaración antes de que SUNAT te notifique, la multa se rebaja al 100 %." : muPago ? "Con pago: presentas la declaración y pagas la multa rebajada más los intereses hasta el día del pago." : "Sin pago: presentas la declaración, pero la multa rebajada queda como deuda y sigue generando intereses.";
+}
+["#mu-reg", "#mu-ing", "#mu-mom"].forEach(s => $(s).addEventListener("change", multa));
+const muSet = p => { muPago = p; $("#mu-p1").setAttribute("aria-pressed", p); $("#mu-p0").setAttribute("aria-pressed", !p); multa(); };
+$("#mu-p1").addEventListener("click", () => muSet(true)); $("#mu-p0").addEventListener("click", () => muSet(false));
+multa();
+
+/* ====== cuarta categoría (TUO LIR arts. 45, 46 y 53) ====== */
+function cuarta() {
+ const B = num($("#rh-amt").value), ret = num($("#rh-ret").value);
+ const d20 = Math.min(B * 0.2, 24 * UITV), RN = B - d20, d7 = Math.min(RN, 7 * UITV), RI = RN - d7;
+ const T = [[5, 8], [20, 14], [35, 17], [45, 20], [Infinity, 30]];
+ let imp = 0, prev = 0;
+ for (const [hasta, t] of T) { const top = hasta * UITV; if (RI > prev) imp += (Math.min(RI, top) - prev) * t / 100; prev = top; }
+ imp = r2(imp); const saldo = r2(imp - ret);
+ $("#rh-out").textContent = soles(imp);
+ $("#rh-rows").innerHTML = "<div><span>Ingresos del año</span><b>" + soles(B) + "</b></div><div><span>(−) Deducción 20 % (tope 24 UIT)</span><b>" + soles(d20) + "</b></div><div><span>(−) Deducción 7 UIT</span><b>" + soles(d7) + "</b></div><div><span>Renta neta imponible</span><b>" + soles(RI) + "</b></div><div><span>Impuesto anual (8 % a 30 %)</span><b>" + soles(imp) + "</b></div><div><span>(−) Retenciones y pagos a cuenta</span><b>" + soles(ret) + '</b></div><div class="tot"><span>' + (saldo >= 0 ? "Saldo por pagar" : "Saldo a tu favor") + "</span><b>" + soles(Math.abs(saldo)) + "</b></div>";
+ $("#rh-note").innerHTML = B <= 48125 ? '<span class="pill g">Buenas noticias</span> Si en 2026 no superas S/ 48 125, puedes pedir la suspensión de retenciones y pagos a cuenta y cobrar tus recibos completos.' : B / 12 <= 4010 ? '<span class="pill o">Revisa tu caso</span> Superas el tope anual de S/ 48 125 para suspender retenciones, pero podrías no estar obligado a pagos a cuenta en los meses en que no pases de S/ 4 010.' : '<span class="pill o">A tener en cuenta</span> Con estos ingresos te corresponden retenciones de 8 % en recibos mayores a S/ 1 500 emitidos a empresas, y pagos a cuenta mensuales.';
+}
+["#rh-amt", "#rh-ret"].forEach(s => $(s).addEventListener("input", cuarta)); cuarta();
+/* ====== blog: publicaciones de Facebook ====== */
+const FB = "https://www.facebook.com/dmcontable.pe";
+const BLOG = [
+ { img: "blog2.webp", tag: "Obligaciones", col: "--c5", bg: "--c5b", t: "No vendí nada este mes, ¿igual tengo que declarar?", r: "Sí. Si estás en el Régimen General, MYPE Tributario o Especial, la declaración mensual se presenta aunque sea en cero.",
+  body: "<p>Es una de las dudas más comunes y de las que más multas generan. Si tu RUC está activo y estás en el <strong>Régimen General, el Régimen MYPE Tributario o el Régimen Especial</strong>, tienes que presentar tu declaración mensual (Formulario Virtual 621) todos los meses, aunque no hayas vendido ni comprado nada. En ese caso se declara en cero.</p><h4>¿Y si no la presento?</h4><p>No presentar la declaración dentro del plazo es una infracción (Código Tributario, art. 176, numeral 1). La multa es de <strong>1 UIT (S/ 5 500 en 2026)</strong> en el Régimen General y en el MYPE Tributario, y de <strong>50 % de la UIT (S/ 2 750)</strong> en el Régimen Especial.</p><h4>La buena noticia</h4><ul><li>Si tus ingresos del año anterior no superaron 150 UIT y presentas la declaración <strong>antes de que SUNAT te notifique</strong>, la multa se rebaja al 100 %.</li><li>Si ya te notificaron, todavía hay rebajas importantes según tus ingresos, el momento en que regularices y si pagas la multa.</li></ul><p>Calcula tu caso con nuestra herramienta de multas.</p><h4>Qué hacer</h4><ul><li>Revisa tu fecha de vencimiento según el último dígito de tu RUC.</li><li>Presenta tu declaración a tiempo, aunque sea en cero.</li><li>Si tienes meses pendientes, regularízalos cuanto antes.</li></ul>",
+  src: "Código Tributario, art. 176 num. 1 y Tablas I y II; R. S. N.° 063-2007/SUNAT, art. 13-B, y modificatorias (R. S. N.° 078-2021/SUNAT y 000007-2025/SUNAT); D. S. N.° 301-2025-EF (UIT 2026).", go: "mu" },
+ { img: "blog1.webp", tag: "Conceptos básicos", col: "--c1", bg: "--c1b", t: "¿Contable o tributario? Te lo explicamos fácil", r: "La contabilidad ordena tu negocio; la tributación cumple con SUNAT. Con un ejemplo en soles.",
+  body: "<h4>Contable</h4><p>Registra y ordena todo el dinero que entra y sale de tu negocio: ventas, compras, gastos y libros contables. Te muestra si realmente estás ganando o perdiendo.</p><h4>Tributario</h4><p>Es cumplir tus obligaciones con SUNAT: calcular, declarar y pagar tus impuestos (IGV y renta) a tiempo para evitar multas.</p><h4>Ejemplo</h4><p>Vendes S/ 1 180 con factura: <strong>S/ 1 000</strong> es tu venta y <strong>S/ 180</strong> son impuestos que declaras y pagas a SUNAT. En 2026 esos S/ 180 se reparten en S/ 155 de IGV (15,5 %) y S/ 25 de Impuesto de Promoción Municipal (2,5 %). Desde 2027 serán 15 % y 3 %, y el total sigue siendo 18 %.</p><h4>¿Sabías que?</h4><p>En el Régimen General y el MYPE Tributario, si tus ingresos anuales no superan 300 UIT, debes llevar como mínimo el Registro de Ventas, el Registro de Compras y el Libro Diario de formato simplificado.</p>",
+  src: "TUO de la Ley del IGV, art. 17; D. Leg. N.° 776, art. 76; Ley N.° 32387; TUO de la Ley del Impuesto a la Renta, art. 65.", go: "ig" }
+];
+$("#blog").innerHTML = BLOG.map((b, i) => '<article class="post"><div class="im"><img src="' + b.img + '" alt="Infografía: ' + b.t + '" loading="lazy" width="464" height="580"></div><div class="bd"><span class="tag" style="background:var(' + b.bg + ');color:var(' + b.col + ')">' + b.tag + "</span><h3>" + b.t + "</h3><p>" + b.r + '</p><button type="button" data-post="' + i + '">Leer la explicación completa <span>→</span></button></div></article>').join("");
+const dart = $("#dart");
+$("#blog").addEventListener("click", e => {
+ const bt = e.target.closest("[data-post]"); if (!bt) return;
+ const b = BLOG[+bt.dataset.post];
+ $("#artbody").innerHTML = '<button class="x" type="button" data-close aria-label="Cerrar">×</button><span class="tag" style="background:var(' + b.bg + ');color:var(' + b.col + ')">' + b.tag + '</span><h3 id="da-t" style="margin:10px 0 16px;font-size:24px">' + b.t + '</h3><img src="' + b.img + '" alt="">' + b.body + '<div class="cta-row"><a class="btn green wa" data-msg="Hola DM Contable, leí su publicación «' + b.t + '» y tengo una consulta." href="#contacto"><svg><use href="#wa"/></svg>Consultar mi caso</a><button class="btn ghost" type="button" data-tool="' + b.go + '">Usar la calculadora</button><a class="btn ghost" href="' + FB + '" target="_blank" rel="noopener">Ver en Facebook</a></div><p class="src"><strong>Base legal:</strong> ' + b.src + "</p>";
+ wireWa(); dart.showModal();
+});
+dart.addEventListener("click", e => { const t = e.target.closest("[data-tool]"); if (t) { dart.close(); showTool(t.dataset.tool); $("#herramientas").scrollIntoView(); } });
+
+/* ====== novedades tributarias (verificadas en fuente oficial) ====== */
+const NEWS = [
+ ["Ene", "2027", "--c3", "--c3b", "Desde el 1 de enero de 2027: IGV 15 % + IPM 3 %", "La tasa total que cobras en tus facturas sigue siendo 18 %, pero cambia el reparto: el IGV baja de 15,5 % a 15 % y el Impuesto de Promoción Municipal sube de 2,5 % a 3 %. Revisa que tu sistema de facturación lo aplique bien.", "Ley N.° 32387 en El Peruano", "https://busquedas.elperuano.pe/dispositivo/EX/2410141-1"],
+ ["15 Nov", "2026", "--c1", "--c1b", "Facilidades para negocios afectados por El Niño", "SUNAT dio facilidades excepcionales para cumplir ciertas obligaciones tributarias a deudores de los sectores textil y confecciones, y pesca y acuicultura, afectados por el fenómeno El Niño. Si tu negocio es de esos sectores, revisemos si te alcanza.", "R. S. N.° 000228-2026/SUNAT", "https://www.sunat.gob.pe/legislacion/superin/2026/indices/indcor.htm"],
+ ["Dic", "2025", "--c6", "--c6b", "Recibos por honorarios: montos 2026 para suspender retenciones", "Si en 2026 no vas a superar S/ 48 125 de ingresos por recibos por honorarios, puedes pedir la suspensión de retenciones y pagos a cuenta. El monto mensual de referencia es S/ 4 010.", "R. S. N.° 000390-2025/SUNAT", "https://www.sunat.gob.pe/legislacion/superin/2025/000390-2025.pdf"],
+ ["Dic", "2025", "--c2", "--c2b", "La UIT 2026 es S/ 5 500", "La Unidad Impositiva Tributaria sirve para calcular multas, topes de regímenes y deducciones. Para 2026 vale S/ 5 500.", "D. S. N.° 301-2025-EF en El Peruano", "https://busquedas.elperuano.pe/dispositivo/NL/2469116-1"],
+ ["Ene", "2025", "--c5", "--c5b", "Rebaja de hasta 100 % en la multa por no declarar", "Para negocios con ingresos de hasta 19 UIT, SUNAT amplió la gradualidad: rebaja de 100 % si declaras antes de ser notificado, y de 96 % a 99 % si regularizas durante la cobranza.", "R. S. N.° 000007-2025/SUNAT", "https://www.sunat.gob.pe/legislacion/superin/2025/000007-2025.pdf"]
+];
+$("#news").innerHTML = NEWS.map(n => '<article class="nw"><div class="dt" style="background:var(' + n[3] + ');color:var(' + n[2] + ')"><b>' + n[0] + "</b>" + n[1] + "</div><div><h3>" + n[4] + "</h3><p>" + n[5] + '</p><a href="' + n[7] + '" target="_blank" rel="noopener">Fuente: ' + n[6] + " ↗</a></div></article>").join("");
+
+/* ====== testimonios: SOLO reales y con permiso del cliente. Formato: ["Texto", "Nombre", "Negocio o ciudad"] ====== */
+const TES = [];
+if (TES.length) { $("#testimonios").hidden = false; $("#tes").innerHTML = TES.map(t => '<article class="tst"><div class="st" aria-label="5 estrellas">★★★★★</div><p>«' + t[0] + "»</p><b>" + t[1] + "</b><small>" + t[2] + "</small></article>").join(""); }
+
+/* ====== cotización por WhatsApp ====== */
+$("#c-svc").innerHTML = svc.map(s => "<option>" + s[1] + "</option>").join("") + "<option>Otro / no estoy seguro</option>";
+$("#cotform").addEventListener("submit", e => {
+ e.preventDefault();
+ const nom = $("#c-nom").value.trim();
+ if (!nom) { $("#c-err").textContent = "Escribe tu nombre para enviarte la propuesta."; $("#c-nom").focus(); return; }
+ $("#c-err").textContent = "";
+ const msg = "Hola DM Contable, quiero una cotización.\n• Nombre: " + nom + "\n• Soy: " + $("#c-tipo").value + "\n• Servicio: " + $("#c-svc").value + "\n• Comprobantes al mes: " + $("#c-comp").value + "\n• Trabajadores: " + $("#c-trab").value + ($("#c-msg").value.trim() ? "\n• Detalle: " + $("#c-msg").value.trim() : "");
+ window.open(waLink(msg), "_blank", "noopener");
+});
+
+/* ====== agendar cita ====== */
+const dc = $("#dcita"), dia = $("#ct-dia");
+let hora = "";
+$("#ct-tema").innerHTML = ["Asesoría general", "Declaraciones mensuales", "Renta anual", "Constitución de empresa", "Carta o multa de SUNAT", "Planillas", "Recibos por honorarios", "Otro"].map(t => "<option>" + t + "</option>").join("");
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function slots() {
+ hora = "";
+ const d = dia.value ? fd(dia.value) : null, box = $("#ct-slots");
+ if (!d) { box.innerHTML = '<small style="color:var(--muted)">Primero elige el día.</small>'; return; }
+ if (d.getDay() === 0) { box.innerHTML = '<small style="color:#b42318;font-weight:600">Los domingos no atendemos. Elige otro día.</small>'; return; }
+ const last = d.getDay() === 6 ? 12 : 17, now = new Date(), same = iso(d) === iso(now);
+ const hs = []; for (let h = 9; h <= last; h++) if (!same || h > now.getHours() + 1) hs.push(h);
+ box.innerHTML = hs.length ? hs.map(h => '<button type="button" aria-pressed="false" data-h="' + h + ':00">' + h + ":00</button>").join("") : '<small style="color:#b42318;font-weight:600">Ya no hay horarios para hoy. Elige otro día.</small>';
+ $("#ct-dnote").textContent = larga(d).replace(/^./, c => c.toUpperCase());
+}
+$("#ct-slots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; hora = b.dataset.h; $$("#ct-slots button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+dia.addEventListener("change", slots);
+$$("[data-cita]").forEach(b => b.addEventListener("click", () => { const t = new Date(); dia.min = iso(t); if (!dia.value) { const n = new Date(t); n.setDate(n.getDate() + 1); if (n.getDay() === 0) n.setDate(n.getDate() + 1); dia.value = iso(n); } slots(); $("#ct-err").textContent = ""; dc.showModal(); }));
+$("#citaform").addEventListener("submit", e => {
+ e.preventDefault();
+ const nom = $("#ct-nom").value.trim();
+ if (!nom) { $("#ct-err").textContent = "Escribe tu nombre."; $("#ct-nom").focus(); return; }
+ if (!dia.value || !hora) { $("#ct-err").textContent = "Elige el día y la hora de tu cita."; return; }
+ window.open(waLink("Hola DM Contable, quiero agendar una cita.\n• Nombre: " + nom + "\n• Día: " + larga(fd(dia.value)) + "\n• Hora: " + hora + "\n• Modalidad: " + $("#ct-mod").value + "\n• Tema: " + $("#ct-tema").value), "_blank", "noopener");
+ dc.close();
+});
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) e.target.closest("dialog").close(); });
+[dc, dart].forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+/* ====== preguntas frecuentes ====== */
+F.splice(F.length - 1, 0,
+ ["¿Cuándo vence mi declaración mensual?", "Depende del último dígito de tu RUC. En nuestras herramientas eliges tu dígito y te mostramos tu próxima fecha según el cronograma oficial de SUNAT. Si eres cliente, además te avisamos por WhatsApp antes de que venza."],
+ ["¿Qué pasa si no presento mi declaración a tiempo?", "Es una infracción del artículo 176, numeral 1, del Código Tributario. La multa es de 1 UIT (S/ 5 500 en 2026) en el Régimen General y en el MYPE Tributario, y de 50 % de la UIT en el Régimen Especial. Si la regularizas antes de que SUNAT te notifique, la rebaja puede llegar al 100 %. Calcula tu caso con nuestra herramienta de multas."]);
+$("#faqs").innerHTML = F.map((f, i) => "<details" + (i ? "" : " open") + "><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>").join("");
+
+crono();
+wireWa();
+}
+</script>
+</body>
+</html>
