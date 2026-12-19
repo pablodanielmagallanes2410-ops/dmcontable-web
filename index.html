@@ -80,8 +80,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--text);padding:8px 0;border-bottom:2px solid transparent}
 .links a:hover{color:var(--navy);border-color:var(--gold)}
 .nav .btn{min-height:44px;padding:0 18px;font-size:14px}
-.menu{display:none;margin-left:auto;background:#fff;border:1.5px solid var(--line);color:var(--navy);width:46px;height:46px;border-radius:12px;cursor:pointer;font-size:20px}
+.menu{display:none;margin-left:auto;flex:none;background:#fff;border:1.5px solid var(--line);color:var(--navy);width:46px;height:46px;border-radius:12px;cursor:pointer;font-size:20px}
 @media(max-width:1100px){.links{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 18px;box-shadow:var(--sh2)}.links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid var(--line)}.menu{display:block}.nav .btn.cta-h{display:none}}
+
+@media(max-width:420px){.nav{gap:10px;padding:0 12px}.brand{gap:8px;min-width:0;flex:1 1 auto}.logo{padding:6px 7px}.logo img{height:26px}.brand b{font-size:13.5px;letter-spacing:.1em}.brand small{font-size:8.5px;letter-spacing:.06em}}
 
 /* hero */
 .hero{position:relative;background:linear-gradient(115deg,#fff 0%,#fff 42%,var(--cream) 100%);overflow:hidden;isolation:isolate}
@@ -762,7 +764,7 @@ const menu = $("#menu"), links = $("#links");
 menu.addEventListener("click", () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
 links.addEventListener("click", e => { if (e.target.tagName === "A") { links.classList.remove("open"); menu.setAttribute("aria-expanded", false); } });
 
-const words = ["Declaraciones mensuales", "Renta anual", "Planillas y PLAME", "Constitución de empresas", "Facturación electrónica y SIRE", "Contabilidad y libros electrónicos", "Defensa ante SUNAT", "Recibos por honorarios", "Atención a todo el Perú"];
+const words = ["Declaraciones mensuales", "Renta anual", "Planillas y PLAME", "Constitución de empresas", "Facturación electrónica y SIRE", "Contabilidad y libros electrónicos", "Fiscalizaciones y cartas SUNAT", "Recibos por honorarios", "Atención a todo el Perú"];
 $("#strip").innerHTML = words.concat(words).map(w => "<span>" + w + "</span>").join("");
 const I = {
  doc: "M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6",
@@ -778,7 +780,7 @@ const svc = [
  ["doc", "Declaraciones mensuales", "IGV y renta cada mes según el último dígito de tu RUC, con la constancia en tu WhatsApp.", 1],
  ["chart", "Renta anual", "Para personas y empresas. Aprovechamos tus gastos deducibles y pedimos tu devolución si te corresponde.", 1],
  ["build", "Constitución de empresas", "EIRL o SAC: te decimos cuál conviene, armamos la minuta y te dejamos con RUC y régimen listos."],
- ["users", "Planillas y PLAME", "Boletas de pago, CTS, gratificaciones y EsSalud de tus trabajadores sin errores ni multas laborales."],
+ ["users", "Planillas y PLAME", "Boletas de pago, CTS, gratificaciones y EsSalud de tus trabajadores, calculados y presentados a tiempo."],
  ["book", "Contabilidad y libros electrónicos", "Registro de ventas y compras, PLE y estados financieros al día para que tu crédito fiscal no se caiga."],
  ["compass", "Facturación electrónica y SIRE", "Te dejamos emitiendo facturas y boletas electrónicas y cuadramos tu SIRE cada mes."],
  ["receipt", "Recibos por honorarios", "Suspensión de retenciones de cuarta categoría para que cobres el 100 % de tu recibo."],
@@ -787,7 +789,7 @@ const svc = [
 
 const UIT = 5500, fmt0 = n => "S/ " + Math.round(n).toLocaleString("es-PE").replace(/,/g, " ");
 const regs = [
- { k: "Nuevo RUS", d: "Cuota fija de S/ 20 o S/ 50 al mes. Solo boletas.", ok: (v, t, f) => t === "pn" && !f && v <= 96000, why: (v, t, f) => t !== "pn" ? "Solo personas naturales" : f ? "No permite emitir facturas" : "Tope S/ 96 000 al año" },
+ { k: "Nuevo RUS", d: "Cuota fija de S/ 20 o S/ 50 al mes. Solo boletas. Para personas naturales y EIRL; no SAC ni SRL.", ok: (v, t, f) => !f && v <= 96000, why: (v, t, f) => f ? "No permite emitir facturas" : "Tope S/ 96 000 al año" },
  { k: "Régimen Especial (RER)", d: "1,5 % de tus ventas cada mes, más IGV.", ok: v => v <= 525000, why: () => "Tope S/ 525 000 al año" },
  { k: "Régimen MYPE Tributario", d: "Renta mensual desde 1 %, anual de 10 % sobre las primeras 15 UIT de utilidad, más IGV.", ok: v => v <= 1700 * UIT, why: () => "Tope 1 700 UIT (" + fmt(1700 * UIT) + ")" },
  { k: "Régimen General", d: "29,5 % sobre la utilidad anual, más IGV. Sin tope de ventas.", ok: () => true, why: () => "" }
@@ -939,7 +941,7 @@ $("#cv-u").addEventListener("click", () => cvSet("u")); $("#cv-s").addEventListe
   TC = j;
   $$('[data-tc="c"]').forEach(e => e.textContent = j.compra.toFixed(3));
   $$('[data-tc="v"]').forEach(e => e.textContent = j.venta.toFixed(3));
-  $("#tcdate").textContent = "Cierre SBS del " + larga(fd(j.fecha));
+  { const sig = fd(j.fecha); sig.setDate(sig.getDate() + 1); $("#tcdate").textContent = "Cierre SBS del " + larga(fd(j.fecha)) + ". SUNAT lo usa como tipo de cambio del " + larga(sig) + "."; }
  } catch (e) {
   $("#tcdate").innerHTML = 'No pudimos cargar la cotización en este momento. <a href="https://e-consulta.sunat.gob.pe/cl-at-ittipcam/tcS01Alias" target="_blank" rel="noopener" style="color:var(--c1)">Ver en SUNAT</a>';
   $("#tcmini").style.display = "none";
@@ -1007,7 +1009,7 @@ function multa() {
  const reb = g[mom === "v" ? 1 : muPago ? 1 : 0], fin = r2(base * (100 - reb) / 100);
  $("#mu-out").textContent = soles(fin);
  $("#mu-rows").innerHTML = rows + "<div><span>Rebaja por gradualidad</span><b>" + reb + " %</b></div><div class=\"tot\"><span>Multa a pagar</span><b>" + soles(fin) + "</b></div>";
- $("#mu-note").innerHTML = mom === "v" ? "<span class=\"pill g\">Mejor opción</span> Si presentas la declaración antes de que SUNAT te notifique, la multa se rebaja al 100 %." : muPago ? "Con pago: presentas la declaración y pagas la multa rebajada más los intereses hasta el día del pago." : "Sin pago: presentas la declaración, pero la multa rebajada queda como deuda y sigue generando intereses.";
+ $("#mu-note").innerHTML = mom === "v" ? "<span class=\"pill g\">Mejor opción</span> Si presentas la declaración antes de que SUNAT te notifique, la rebaja es de 100 %: no pagas multa." : muPago ? "Con pago: presentas la declaración y pagas la multa rebajada más los intereses hasta el día del pago." : "Sin pago: presentas la declaración, pero la multa rebajada queda como deuda y sigue generando intereses.";
 }
 ["#mu-reg", "#mu-ing", "#mu-mom"].forEach(s => $(s).addEventListener("change", multa));
 const muSet = p => { muPago = p; $("#mu-p1").setAttribute("aria-pressed", p); $("#mu-p0").setAttribute("aria-pressed", !p); multa(); };
@@ -1031,7 +1033,7 @@ function cuarta() {
 const FB = "https://www.facebook.com/profile.php?id=61597179162879";
 const BLOG = [
  { img: "blog2.webp", tag: "Obligaciones", col: "--c5", bg: "--c5b", t: "No vendí nada este mes, ¿igual tengo que declarar?", r: "Sí. Si estás en el Régimen General, MYPE Tributario o Especial, la declaración mensual se presenta aunque sea en cero.",
-  body: "<p>Es una de las dudas más comunes y de las que más multas generan. Si tu RUC está activo y estás en el <strong>Régimen General, el Régimen MYPE Tributario o el Régimen Especial</strong>, tienes que presentar tu declaración mensual (Formulario Virtual 621) todos los meses, aunque no hayas vendido ni comprado nada. En ese caso se declara en cero.</p><h4>¿Y si no la presento?</h4><p>No presentar la declaración dentro del plazo es una infracción (Código Tributario, art. 176, numeral 1). La multa es de <strong>1 UIT (S/ 5 500 en 2026)</strong> en el Régimen General y en el MYPE Tributario, y de <strong>50 % de la UIT (S/ 2 750)</strong> en el Régimen Especial.</p><h4>La buena noticia</h4><ul><li>Si tus ingresos del año anterior no superaron 150 UIT y presentas la declaración <strong>antes de que SUNAT te notifique</strong>, la multa se rebaja al 100 %.</li><li>Si ya te notificaron, todavía hay rebajas importantes según tus ingresos, el momento en que regularices y si pagas la multa.</li></ul><p>Calcula tu caso con nuestra herramienta de multas.</p><h4>Qué hacer</h4><ul><li>Revisa tu fecha de vencimiento según el último dígito de tu RUC.</li><li>Presenta tu declaración a tiempo, aunque sea en cero.</li><li>Si tienes meses pendientes, regularízalos cuanto antes.</li></ul>",
+  body: "<p>Es una de las dudas más comunes y de las que más multas generan. Si tu RUC está activo y estás en el <strong>Régimen General, el Régimen MYPE Tributario o el Régimen Especial</strong>, tienes que presentar tu declaración mensual (Formulario Virtual 621) todos los meses, aunque no hayas vendido ni comprado nada. En ese caso se declara en cero.</p><h4>¿Y si no la presento?</h4><p>No presentar la declaración dentro del plazo es una infracción (Código Tributario, art. 176, numeral 1). La multa es de <strong>1 UIT (S/ 5 500 en 2026)</strong> en el Régimen General y en el MYPE Tributario, y de <strong>50 % de la UIT (S/ 2 750)</strong> en el Régimen Especial.</p><h4>La buena noticia</h4><ul><li>Si tus ingresos del año anterior no superaron 150 UIT y presentas la declaración <strong>antes de que SUNAT te notifique</strong>, la rebaja de la multa es de 100 %: no pagas multa.</li><li>Si ya te notificaron, todavía hay rebajas importantes según tus ingresos, el momento en que regularices y si pagas la multa.</li></ul><p>Calcula tu caso con nuestra herramienta de multas.</p><h4>Qué hacer</h4><ul><li>Revisa tu fecha de vencimiento según el último dígito de tu RUC.</li><li>Presenta tu declaración a tiempo, aunque sea en cero.</li><li>Si tienes meses pendientes, regularízalos cuanto antes.</li></ul>",
   src: "Código Tributario, art. 176 num. 1 y Tablas I y II; R. S. N.° 063-2007/SUNAT, art. 13-B, y modificatorias (R. S. N.° 078-2021/SUNAT y 000007-2025/SUNAT); D. S. N.° 301-2025-EF (UIT 2026).", go: "mu" },
  { img: "blog1.webp", tag: "Conceptos básicos", col: "--c1", bg: "--c1b", t: "¿Contable o tributario? Te lo explicamos fácil", r: "La contabilidad ordena tu negocio; la tributación cumple con SUNAT. Con un ejemplo en soles.",
   body: "<h4>Contable</h4><p>Registra y ordena todo el dinero que entra y sale de tu negocio: ventas, compras, gastos y libros contables. Te muestra si realmente estás ganando o perdiendo.</p><h4>Tributario</h4><p>Es cumplir tus obligaciones con SUNAT: calcular, declarar y pagar tus impuestos (IGV y renta) a tiempo para evitar multas.</p><h4>Ejemplo</h4><p>Vendes S/ 1 180 con factura: <strong>S/ 1 000</strong> es tu venta y <strong>S/ 180</strong> son impuestos que declaras y pagas a SUNAT. En 2026 esos S/ 180 se reparten en S/ 155 de IGV (15,5 %) y S/ 25 de Impuesto de Promoción Municipal (2,5 %). Desde 2027 serán 15 % y 3 %, y el total sigue siendo 18 %.</p><h4>¿Sabías que?</h4><p>En el Régimen General y el MYPE Tributario, si tus ingresos anuales no superan 300 UIT, debes llevar como mínimo el Registro de Ventas, el Registro de Compras y el Libro Diario de formato simplificado.</p>",
