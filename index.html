@@ -397,6 +397,16 @@ dialog::backdrop{background:rgba(11,30,58,.55);backdrop-filter:blur(3px)}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .slots button{min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid #d8cfb8;background:#fff;font:700 14px Inter,sans-serif;color:var(--navy);cursor:pointer}
 .slots button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* aviso de cookies */
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:560px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -18px rgba(11,30,58,.55);padding:18px 20px}
+.ck p{margin:0 0 12px;font-size:14.5px;line-height:1.5}
+.ck p a{color:var(--navy);font-weight:700}
+.ck .ckb{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{flex:1 1 140px;min-height:46px;border-radius:99px;font:700 14.5px Montserrat,sans-serif;cursor:pointer;border:1.5px solid var(--navy)}
+.ck .ok{background:var(--navy);color:#fff}
+.ck .no{background:#fff;color:var(--navy)}
+.ck[hidden]{display:none}
+.fbot .lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
@@ -712,7 +722,7 @@ dialog::backdrop{background:rgba(11,30,58,.55);backdrop-filter:blur(3px)}
    <div><h4>Herramientas</h4><ul><li><a href="#herramientas" data-go="cr">Vencimientos SUNAT</a></li><li><a href="#herramientas" data-go="tc">Tipo de cambio</a></li><li><a href="#herramientas" data-go="ig">Calculadora de IGV</a></li><li><a href="#herramientas" data-go="mu">Multa por no declarar</a></li><li><a href="#herramientas" data-go="rh">Recibos por honorarios</a></li><li><a href="#aprende">Aprende</a> · <a href="#novedades">Novedades</a></li></ul></div>
    <div><h4>Contacto</h4><ul><li><a class="wa wanum" data-msg="Hola DM Contable" href="#contacto"></a></li><li><a href="mailto:dmcontableytributario@gmail.com">dmcontableytributario@gmail.com</a></li><li><a href="https://www.facebook.com/profile.php?id=61597179162879" target="_blank" rel="noopener">Facebook: DM Contable</a></li><li>Atención virtual a todo el Perú</li></ul></div>
   </div>
-  <div class="fbot"><span>© <span id="yr">2026</span> DM Contable. Todos los derechos reservados.</span><span>La información de este sitio es orientativa y no reemplaza una asesoría personalizada.</span></div>
+  <div class="fbot"><span>© <span id="yr">2026</span> DM Contable. Todos los derechos reservados.</span><span>La información de este sitio es orientativa y no reemplaza una asesoría personalizada. <button class="lnk" type="button" data-priv>Privacidad y cookies</button></span></div>
  </div>
 </footer>
 
@@ -720,6 +730,29 @@ dialog::backdrop{background:rgba(11,30,58,.55);backdrop-filter:blur(3px)}
  <button class="fab-c" type="button" data-cita aria-label="Agendar cita"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agendar cita</span></button>
  <a class="fab wa" data-msg="Hola DM Contable, quiero hacer una consulta." href="#contacto" aria-label="Escríbenos por WhatsApp"><svg><use href="#wa"/></svg></a>
 </div>
+
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+ <p>Usamos cookies de Google Analytics solo para contar visitas y saber qué secciones se usan más. No vendemos tus datos. <a href="#" data-priv>Más información</a></p>
+ <div class="ckb"><button class="ok" type="button" data-ck="1">Aceptar</button><button class="no" type="button" data-ck="0">Rechazar</button></div>
+</div>
+
+<dialog id="dpriv" class="art" aria-labelledby="dp-t">
+ <div class="dlg">
+  <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+  <h3 id="dp-t">Privacidad y cookies</h3>
+  <p>DM Contable trata tus datos conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y su reglamento (D.S. N.° 016-2024-JUS).</p>
+  <h4>Qué datos recogemos</h4>
+  <ul>
+   <li><b>Mensajes de WhatsApp:</b> los formularios de cotización y de cita no guardan nada en este sitio; solo arman un mensaje que tú decides enviar por WhatsApp. Usamos lo que nos escribes únicamente para atender tu consulta.</li>
+   <li><b>Estadísticas de visitas (solo si aceptas):</b> usamos Google Analytics 4 para saber cuántas personas visitan el sitio, desde qué tipo de dispositivo y ciudad aproximada, qué secciones ven y cuántas pulsan los botones de WhatsApp. Google Analytics guarda cookies propias (_ga) hasta por 2 años y Google procesa estos datos en servidores fuera del Perú.</li>
+  </ul>
+  <h4>Tu decisión</h4>
+  <p>Si rechazas, no cargamos Google Analytics y el sitio funciona igual. Puedes cambiar tu decisión cuando quieras:</p>
+  <div class="ckb" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button class="btn navyb" type="button" data-ck="1">Aceptar estadísticas</button><button class="btn" type="button" data-ck="0" style="border:1.5px solid var(--navy)">Rechazar estadísticas</button></div>
+  <h4>Tus derechos</h4>
+  <p>Puedes pedir acceso, rectificación, cancelación u oposición sobre tus datos escribiendo a <a href="mailto:dmcontableytributario@gmail.com">dmcontableytributario@gmail.com</a>.</p>
+ </div>
+</dialog>
 
 <dialog id="dcita" aria-labelledby="dc-t">
  <form class="dlg" id="citaform" method="dialog" novalidate>
@@ -1063,6 +1096,41 @@ $("#news").innerHTML = NEWS.map(n => '<article class="nw"><div class="dt" style=
 const TES = [];
 if (TES.length) { $("#testimonios").hidden = false; $("#tes").innerHTML = TES.map(t => '<article class="tst"><div class="st" aria-label="5 estrellas">★★★★★</div><p>«' + t[0] + "»</p><b>" + t[1] + "</b><small>" + t[2] + "</small></article>").join(""); }
 
+/* ====== GOOGLE ANALYTICS 4 (solo se carga si el visitante acepta) ====== */
+const GA_ID = "G-BXVHMZCJTY";
+const CK = "dm_ck";
+let gaOn = false;
+const gaLoad = () => {
+ if (gaOn || !/^G-[A-Z0-9]+$/.test(GA_ID)) return;
+ gaOn = true;
+ window.dataLayer = window.dataLayer || [];
+ window.gtag = function () { dataLayer.push(arguments); };
+ gtag("js", new Date());
+ gtag("config", GA_ID);
+ const sc = document.createElement("script");
+ sc.async = true; sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+ document.head.appendChild(sc);
+};
+const track = (name, params) => { if (gaOn && window.gtag) gtag("event", name, params || {}); };
+const ckSet = v => {
+ try { localStorage.setItem(CK, v); } catch (e) {}
+ $("#ck").hidden = true;
+ if (v === "1") gaLoad();
+ else if (gaOn) { document.cookie.split(";").forEach(c => { const n = c.split("=")[0].trim(); if (/^_ga/.test(n)) document.cookie = n + "=; Max-Age=0; path=/; domain=" + location.hostname.replace(/^www\./, "."); }); location.reload(); }
+};
+let ckV = null; try { ckV = localStorage.getItem(CK); } catch (e) {}
+if (ckV === "1") gaLoad(); else if (ckV !== "0") $("#ck").hidden = false;
+document.addEventListener("click", e => {
+ const b = e.target.closest("[data-ck]"); if (b) { ckSet(b.dataset.ck); const d = b.closest("dialog"); if (d) d.close(); return; }
+ if (e.target.closest("[data-priv]")) { e.preventDefault(); $("#dpriv").showModal(); return; }
+ const a = e.target.closest('a[href*="wa.me/"]');
+ if (a) {
+  const sec = a.closest(".fabs") ? "boton_flotante" : a.closest("footer") ? "pie_de_pagina" : a.closest("dialog") ? "articulo" : (a.closest("section[id]") || {}).id || "otro";
+  track("clic_whatsapp", { ubicacion: sec, texto: (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 60) });
+ }
+});
+$("#dpriv").addEventListener("click", e => { if (e.target.id === "dpriv") e.target.close(); });
+
 /* ====== cotización por WhatsApp ====== */
 $("#c-svc").innerHTML = svc.map(s => "<option>" + s[1] + "</option>").join("") + "<option>Otro / no estoy seguro</option>";
 $("#cotform").addEventListener("submit", e => {
@@ -1071,6 +1139,7 @@ $("#cotform").addEventListener("submit", e => {
  if (!nom) { $("#c-err").textContent = "Escribe tu nombre para enviarte la propuesta."; $("#c-nom").focus(); return; }
  $("#c-err").textContent = "";
  const msg = "Hola DM Contable, quiero una cotización.\n• Nombre: " + nom + "\n• Soy: " + $("#c-tipo").value + "\n• Servicio: " + $("#c-svc").value + "\n• Comprobantes al mes: " + $("#c-comp").value + "\n• Trabajadores: " + $("#c-trab").value + ($("#c-msg").value.trim() ? "\n• Detalle: " + $("#c-msg").value.trim() : "");
+ track("clic_whatsapp", { ubicacion: "cotizacion", servicio: $("#c-svc").value });
  window.open(waLink(msg), "_blank", "noopener");
 });
 
@@ -1097,6 +1166,7 @@ $("#citaform").addEventListener("submit", e => {
  const nom = $("#ct-nom").value.trim();
  if (!nom) { $("#ct-err").textContent = "Escribe tu nombre."; $("#ct-nom").focus(); return; }
  if (!dia.value || !hora) { $("#ct-err").textContent = "Elige el día y la hora de tu cita."; return; }
+ track("clic_whatsapp", { ubicacion: "agendar_cita", tema: $("#ct-tema").value });
  window.open(waLink("Hola DM Contable, quiero agendar una cita.\n• Nombre: " + nom + "\n• Día: " + larga(fd(dia.value)) + "\n• Hora: " + hora + "\n• Modalidad: " + $("#ct-mod").value + "\n• Tema: " + $("#ct-tema").value), "_blank", "noopener");
  dc.close();
 });
